@@ -218,3 +218,17 @@ background-color: #555;
 .instructions h3 {
   text-align: center;
 }
+
+#pause {
+  position: fixed; /* Sit on top of the page content */
+ /* Hidden by default */
+  display: none;
+  width: 40%; /* Full width (cover the whole page) */
+  height: 30%; /* Full height (cover the whole page) */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background-color: rgba(63, 54, 188, 0.896); /* Black background with opacity */
+  z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
+  cursor: pointer; /* Add a pointer on hover */
+}

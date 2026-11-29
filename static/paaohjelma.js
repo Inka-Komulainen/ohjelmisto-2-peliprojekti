@@ -1,5 +1,8 @@
 "use strict";
-
+let isPaused = false;
+let rotator = null;
+let timer = null;
+let time = 30; // set time here
 // hook code starts here
 function checkOverlap(hook) {
   const hookBorder = hook.getBoundingClientRect();
@@ -54,7 +57,7 @@ function hookRotation() {
   let degree = 0;
   let timesLeft = 0;
   let timesRight = 0;
-  var rotator = setInterval(function () {
+  rotator = setInterval(function () {
     let hook = document.getElementById("hook");
     hook.style.transform = `rotate(${degree}deg)`;
 
@@ -85,8 +88,11 @@ function hookRotation() {
 // hook code ends here
 
 function startTimer() {
-  let time = 30; // set time here
-  const timer = setInterval(function () {
+  if (timer !== null)
+    return;
+  timer = setInterval(function () {
+    if (isPaused) 
+        return;
     let timerDisplay = document.getElementById("timer"); //make sure the id matches in final html
     timerDisplay.innerHTML = time + "s";
     time -= 1;
@@ -150,6 +156,9 @@ function myMove() {
   }
   
   function moveright() {
+    // for pause and resume fish movements
+     if (isPaused) 
+        return;
     if (pos == `${fishselect.finpos}`) {
       //if fish position close enough to edge, get rid of element
       parent.removeChild(elem);
@@ -160,6 +169,9 @@ function myMove() {
     }
   }
   function moveleft() {
+     // for pause and resume fish movements
+     if (isPaused) 
+        return;
     if (pos == 0) {
       parent.removeChild(elem);
       
@@ -184,49 +196,45 @@ function gamestart(){
     startTimer()
 }
 
-//this is only for test purposes. tie timer to game start when implementing :DD
-const button = document.getElementById('start');
-button.addEventListener("click", startTimer)
+
 
 // Pause box functions
-let rotator = null;
-let isPaused = false;
+
 
 function pauseGame() {
     if (isPaused) 
         return;
     isPaused = true;
-    // Stop fish and hook movement
-    clearInterval(id);
-    clearInterval(rotator);
-    game_save();
     // Show pause menu
-    document.getElementById("pause").style.display = "block";
+    pauseon();
+  
 }
 
 function resumeGame() {
-    if (!isPaused) 
+  
+   if (!isPaused) 
         return;
-    // Hide pause menu
-    document.getElementById("pause").style.display = "none";
     // Change pause status
     isPaused = false;
+  
+    // Hide pause menu
+    pauseoff();
+    
     // Continue game
-    startGame();
+    gamestart();
 }
 
 function restartGame() {
-    // Stop current animations
-    clearInterval(id);
-    clearInterval(rotator);
+  
     // Reset game status
     isPaused = false;
     // Hide pause menu
-    document.getElementById("pause").style.display = "none";
+    pauseoff();
     // Remove previous saved game
-    localStorage.removeItem("GoFish");
-    // Start a new game
-    startGame();
+    localStorage.removeItem("GoFish"); 
+    //Reset to new game
+    window.location.href = "gofish_page2.html";
+  
 }
 
 function exitGame() {
@@ -234,18 +242,22 @@ function exitGame() {
         "Are you sure you want to exit the game?"
     );
     if (answer) {
-        game_save();
-        // Stop animations
-        clearInterval(id);
-        clearInterval(rotator);
+       
         isPaused = true;
         // Return to login page
         window.location.href = "index.html";
     }
 }
 
-document.getElementById("pause_button").addEventListener(
-    "click", pauseGame);
+function pauseon(){
+  // Show pause menu
+    document.getElementById("pause").style.display = "block";
+}
+function pauseoff(){
+  // Hide pause menu
+    document.getElementById("pause").style.display = "none";
+}
+
 document.getElementById("resume_button").addEventListener(
     "click", resumeGame);
 document.getElementById("restart_button").addEventListener(

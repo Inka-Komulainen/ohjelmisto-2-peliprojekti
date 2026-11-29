@@ -29,7 +29,7 @@
     <section>
       <div id="pier">
         <div class="midbox">
-        <button type="button" id="pause_button">PAUSE</button>
+        <button type="button" id="pause_button" onclick="pauseGame()">PAUSE</button>
         <p>TargetPoints: <strong id="target">0</strong></p>
         <p>Points: <strong id="score">0</strong></p>
         </div>
@@ -48,5 +48,13 @@
       </div>
     </section>
     </div>
+
+         <!-- Pause the game -->
+<div id="pause" class="pausebox" onclick="pauseoff()">
+<h2>Game paused</h2>
+<button id="resume_button">RESUME</button>
+<button id="restart_button">RESTART</button>
+<button id="Exit">Exit</button>
+</div>
   </body>
 </html>
