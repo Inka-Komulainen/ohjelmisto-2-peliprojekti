@@ -87,7 +87,7 @@ nav a {
   background-size: cover;
   background-repeat: no-repeat;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
 }
 
@@ -95,8 +95,8 @@ nav a {
   display: flex;  
   gap: 3rem;
   align-items: flex-start;
-  margin-right: 0.5rem;
-  margin-left: 0.5rem;
+  justify-content: center;
+  width: 50%;
   margin-bottom: 1rem;
 }
 
@@ -219,10 +219,12 @@ background-color: #555;
   text-align: center;
 }
 
+/*game page pause menu css*/
+
 #pause {
   position: fixed; /* Sit on top of the page content */
  /* Hidden by default */
-  display: none;
+  display: none; /* changes to flex when pauseOn() activates */
   width: 40%; /* Full width (cover the whole page) */
   height: 30%; /* Full height (cover the whole page) */
   top: 50%;
@@ -231,4 +233,13 @@ background-color: #555;
   background-color: rgba(63, 54, 188, 0.896); /* Black background with opacity */
   z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
   cursor: pointer; /* Add a pointer on hover */
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+#pause button {
+  background-color: rgba(96, 125, 161, 0.896);
+  color: gainsboro;
+  width: 19%;
 }

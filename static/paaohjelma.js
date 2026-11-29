@@ -145,7 +145,7 @@ function myMove() {
   
   switch (rightorleft) {
     case 0:
-      var pos = 0;
+      var pos = 0; //start from very leftmost position
       id = setInterval(moveright, `${fishselect.speed}`);
       break
     
@@ -251,7 +251,7 @@ function exitGame() {
 
 function pauseon(){
   // Show pause menu
-    document.getElementById("pause").style.display = "block";
+    document.getElementById("pause").style.display = "flex";
 }
 function pauseoff(){
   // Hide pause menu
