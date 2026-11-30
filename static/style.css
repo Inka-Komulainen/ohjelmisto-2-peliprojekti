@@ -89,6 +89,7 @@ nav a {
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow-block: visible;
 }
 
 .midbox {
@@ -115,12 +116,14 @@ nav a {
 
 .reel {
 position:absolute; 
+top: 50%;
 width: 4px;
 height: 4px;
 transform-origin: top center;
 border-radius: 4px;
 transform: rotate(0deg); 
 background-color: #555;
+z-index: 2;
 }
 
 #lake {
@@ -131,6 +134,7 @@ background-color: #555;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
+  z-index: 1;
 }
 
 #smallfish {

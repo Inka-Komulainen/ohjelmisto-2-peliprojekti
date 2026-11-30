@@ -1,12 +1,17 @@
 "use strict";
 let isPaused = false;
-let rotator = null;
+
 let timer = null;
 let time = 30; // set time here
 // hook code starts here
 function checkOverlap(hook) {
   const hookBorder = hook.getBoundingClientRect();
+  let fish = document.getElementById('bigfish'); // temp solution please change!!
+  if (fish == null) {
+    return
+  } else {
   const fishBorder = fish.getBoundingClientRect(); // check that this matches
+  }
 
   return !(
     hookBorder.top > fishBorder.bottom ||
@@ -27,8 +32,8 @@ function hookCatch() {
   const reel = setInterval(function () {
     hook.style.height = reelLength + "px";
 
-    if (reelLength <= 4) {
-      // when reel is back at starting position it starts the rotation again
+    if (reelLength < 4) {
+      // when reel is back at starting position, it starts the rotation again
       clearInterval(reel);
       hook.classList.remove("reel"); //check that style matches
       hook.classList.add("triangle-down");
@@ -48,7 +53,7 @@ function hookCatch() {
     let isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
     if (isOverlap == true) {
       // insert here what happens when fish is caught
-      alert("voitit!");
+      touchBorder = true;
     }
   }, 1);
 }
@@ -57,7 +62,7 @@ function hookRotation() {
   let degree = 0;
   let timesLeft = 0;
   let timesRight = 0;
-  rotator = setInterval(function () {
+  var rotator = setInterval(function () { // please keep here and as var, breaks code otherwise :'D
     let hook = document.getElementById("hook");
     hook.style.transform = `rotate(${degree}deg)`;
 
@@ -77,10 +82,10 @@ function hookRotation() {
     } else {
       degree -= 1;
     }
-  }, 1);
+  }, 5);
 
-  const hook = document.getElementById("lake"); //stops the rotation when gamescreen clicked
-  hook.addEventListener("click", (event) => {
+  const gameScreen = document.getElementById("lake"); //stops the rotation when gamescreen clicked
+  gameScreen.addEventListener("click", (event) => {
     clearInterval(rotator);
     hookCatch();
   });
@@ -192,8 +197,9 @@ function myMove() {
 var game_start = document.getElementById('start')
 
 function gamestart(){
-    myMove();
-    startTimer()
+  myMove();
+  startTimer();
+  hookRotation();
 }
 
 
