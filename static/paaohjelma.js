@@ -6,7 +6,7 @@ let time = 30; // set time here
 // hook code starts here
 function checkOverlap(hook) {
   const hookBorder = hook.getBoundingClientRect();
-  let fish = document.getElementById('bigfish'); // temp solution please change!!
+  let fish = document.getElementsByClassName('fish'); // temp solution please change!!
   if (fish == null) {
     return
   } else {
@@ -25,6 +25,7 @@ function hookCatch() {
   let hook = document.getElementById("hook");
   hook.classList.remove("triangle-down"); // check that style matches
   hook.classList.add("reel");
+  
 
   let reelLength = 4;
   let touchBorder = false;
@@ -84,7 +85,7 @@ function hookRotation() {
     }
   }, 5);
 
-  const gameScreen = document.getElementById("lake"); //stops the rotation when gamescreen clicked
+  var gameScreen = document.getElementById("lake"); //stops the rotation when gamescreen clicked
   gameScreen.addEventListener("click", (event) => {
     clearInterval(rotator);
     hookCatch();
@@ -98,7 +99,7 @@ function startTimer() {
   timer = setInterval(function () {
     if (isPaused) 
         return;
-    let timerDisplay = document.getElementById("timer"); //make sure the id matches in final html
+    let timerDisplay = document.getElementById("timer"); 
     timerDisplay.innerHTML = time + "s";
     time -= 1;
     if (time < 0) {
