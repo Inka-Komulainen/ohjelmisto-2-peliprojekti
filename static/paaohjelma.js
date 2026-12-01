@@ -143,6 +143,7 @@ function myMove() {
 
   var elem = document.createElement("div");
   elem.id = `${fishselect.id}`;
+  elem.class = 'fish';
   var parent = document.getElementById("lake");
   parent.appendChild(elem);
   elem.style.top = getRandomInt(0, `${fishselect.maxheight}`) + "px";
