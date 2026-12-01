@@ -101,6 +101,22 @@ nav a {
   margin-bottom: 1rem;
 }
 
+/*fix for counters breaking alignment*/
+
+#hookcontainer {
+  width: 50px; /*fixed size for hook placement, top stays consistent*/
+}
+
+.midbox .mboxltext {
+  width: 10rem;
+  text-align: left;
+}
+
+.midbox .mboxrtext {
+  width: 10rem;
+  text-align: right;
+}
+
 .midbox button {
   padding: 0.5rem;
 }
