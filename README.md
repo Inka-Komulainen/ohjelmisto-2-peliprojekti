@@ -4,6 +4,10 @@ Yu Yu Khaing, Inka Komulainen, Phirasin Puisto, Eetu Sarviranta
 
 # Versiohistoria
 
+## 01.12.2026 
+
+Peli laitettu nettiin. Linkki: https://ohjelmisto-2-peliprojekti-1.onrender.com/
+
 ## 27.11.2026
 
 Kalat liikkuvat start funktiosta. Pystyvät liikkumaan vasemmalle ja oikealle. (Eetu Sarviranta)
