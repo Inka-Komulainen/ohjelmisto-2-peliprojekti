@@ -1,6 +1,5 @@
 "use strict";
 let isPaused = false;
-
 let timer = null;
 let points = 0;
 let targetpoints = 100; // set target points here
@@ -10,7 +9,6 @@ let selectedTool = "default";
 function checkOverlap(hook) {
   const hookBorder = hook.getBoundingClientRect();
   const fishBorder = fish.getBoundingClientRect(); // check that this matches
-  }
 
   return !(
     hookBorder.top > fishBorder.bottom ||
@@ -24,7 +22,6 @@ function hookCatch() {
   let hook = document.getElementById("hook");
   hook.classList.remove("triangle-down"); // check that style matches
   hook.classList.add("reel");
-  
 
   let reelLength = 4;
   let touchBorder = false;
@@ -67,9 +64,7 @@ function hookCatch() {
     let isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
     if (isOverlap == true) {
       // insert here what happens when fish is caught
-<<<<<<< Updated upstream
       touchBorder = true;
-=======
       if (fish.id === "smallfish") {
       add_points(10); // add points for the caught fish
     }else if (fish.id === "mediumfish") {
@@ -78,7 +73,6 @@ function hookCatch() {
       add_points(30); // add points for the caught fish
     } 
      
->>>>>>> Stashed changes
     }
   }, 1);
 }
@@ -133,7 +127,7 @@ function startTimer() {
   timer = setInterval(function () {
     if (isPaused) 
         return;
-    let timerDisplay = document.getElementById("timer"); 
+    let timerDisplay = document.getElementById("timer"); //make sure the id matches in final html
     timerDisplay.innerHTML = time + "s";
     time -= 1;
     if (time < 0) {
@@ -292,7 +286,7 @@ function exitGame() {
 
 function pauseon(){
   // Show pause menu
-    document.getElementById("pause").style.display = "block";
+    document.getElementById("pause").style.display = "flex";
 }
 function pauseoff(){
   // Hide pause menu
