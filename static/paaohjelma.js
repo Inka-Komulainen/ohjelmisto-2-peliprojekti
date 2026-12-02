@@ -2,14 +2,13 @@
 let isPaused = false;
 
 let timer = null;
+let points = 0;
+let targetpoints = 100; // set target points here
 let time = 30; // set time here
+let selectedTool = "default";
 // hook code starts here
 function checkOverlap(hook) {
   const hookBorder = hook.getBoundingClientRect();
-  let fish = document.getElementsByClassName('fish'); // temp solution please change!!
-  if (fish == null) {
-    return
-  } else {
   const fishBorder = fish.getBoundingClientRect(); // check that this matches
   }
 
@@ -45,19 +44,54 @@ function hookCatch() {
       // insert here at which point reel returns
       touchBorder = true;
     }
-    if (touchBorder == false) {
+
+    if (touchBorder == false && selectedTool === "item1") {
+            reelLength += 2; // reeling speed adjust here
+      } else {
+            reelLength -= 2; // reeling speed adjust here
+      }
+    if (touchBorder == false && selectedTool === "item3") {
+            reelLength += 3; // reeling speed adjust here
+      } else {
+            reelLength -= 3; // reeling speed adjust here
+      }
+
+    if (touchBorder == false && selectedTool !== "item1" && selectedTool !== "item3") {
       reelLength += 1; // reeling speed adjust here
     } else {
       reelLength -= 1; // reeling speed adjust here
     }
+    
+
 
     let isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
     if (isOverlap == true) {
       // insert here what happens when fish is caught
+<<<<<<< Updated upstream
       touchBorder = true;
+=======
+      if (fish.id === "smallfish") {
+      add_points(10); // add points for the caught fish
+    }else if (fish.id === "mediumfish") {
+      add_points(20); // add points for the caught fish
+    }else if (fish.id === "bigfish") {
+      add_points(30); // add points for the caught fish
+    } 
+     
+>>>>>>> Stashed changes
     }
   }, 1);
 }
+
+function add_points(number) {
+  if (points >= targetpoints) {
+    alert("You have reached the target points!");
+    return;
+  }
+    points += number;
+    document.getElementById("score").innerHTML = points;
+}
+
 
 function hookRotation() {
   let degree = 0;
@@ -208,7 +242,6 @@ function gamestart(){
 
 // Pause box functions
 
-
 function pauseGame() {
     if (isPaused) 
         return;
@@ -259,7 +292,7 @@ function exitGame() {
 
 function pauseon(){
   // Show pause menu
-    document.getElementById("pause").style.display = "flex";
+    document.getElementById("pause").style.display = "block";
 }
 function pauseoff(){
   // Hide pause menu
@@ -272,3 +305,56 @@ document.getElementById("restart_button").addEventListener(
     "click", restartGame);
 document.getElementById("Exit").addEventListener(
     "click", exitGame);
+
+
+function upgradeTool(tool, cost) {
+    // Check if player has enough points
+    if (points < cost) {
+        alert("You don't have enough points!");
+        return;
+    }
+    points -= cost;
+    selectedTool = tool;
+    // Update score on screen
+    document.getElementById("score").innerHTML = points;
+    // Update hook appearance
+    updateHook();
+    // Save game progress
+    //game_save();
+    alert("Tool is upgraded!");
+}
+
+
+// Update hook appearance
+function updateHook() {
+    const hook = document.getElementById("hook");
+    if (selectedTool === "item1") {
+        hook.innerHTML = `<div style=
+ "width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-top: 50px solid #d11a1a;
+  transform: rotate(0deg);"></div>`;
+
+    } else if (selectedTool === "item2") {
+        hook.innerHTML = `<div style=
+ "width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-top: 50px solid #555;
+  transform: rotate(0deg);"></div>`;
+    } else if (selectedTool === "item3") {
+        hook.innerHTML = `<div style=
+ "width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-top: 50px solid #1fab1d;
+  transform: rotate(0deg);"></div>`;
+    } else {
+        hook.innerHTML = "";
+    }
+}
+
