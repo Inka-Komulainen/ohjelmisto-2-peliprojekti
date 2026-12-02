@@ -7,7 +7,7 @@ let time = 30; // set time here
 function checkOverlap(hook) {
   const hookBorder = hook.getBoundingClientRect();
   let fishBorder = null;
-  let fishArray = document.getElementsByClassName('fish'); // temp solution please change!!
+  let fishArray = document.getElementsByClassName('fish'); 
   if (fishArray == null) {
     return
   } else {

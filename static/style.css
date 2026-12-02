@@ -13,6 +13,7 @@ body {
   background-image: linear-gradient(to top, #debc5c, #628bdd);
   background-repeat: no-repeat;
   background-size: cover;
+  background-attachment: fixed;
 }
 
 html,
