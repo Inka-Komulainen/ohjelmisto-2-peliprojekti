@@ -1,24 +1,29 @@
 "use strict";
 let isPaused = false;
-
 let timer = null;
 let time = 30; // set time here
+
 // hook code starts here
 function checkOverlap(hook) {
   const hookBorder = hook.getBoundingClientRect();
-  let fish = document.getElementsByClassName('fish'); // temp solution please change!!
-  if (fish == null) {
+  let fishBorder = null;
+  let fishArray = document.getElementsByClassName('fish'); // temp solution please change!!
+  if (fishArray == null) {
     return
   } else {
-  const fishBorder = fish.getBoundingClientRect(); // check that this matches
+    for (let fish of fishArray) {
+      fishBorder = fish.getBoundingClientRect(); 
+      let isTouching = !(hookBorder.top > fishBorder.bottom ||
+    hookBorder.right < fishBorder.left ||
+    hookBorder.bottom < fishBorder.top ||
+    hookBorder.left > fishBorder.right
+    )
+    if (isTouching == true) { 
+      return true;
+    }}
+    return false;
   }
 
-  return !(
-    hookBorder.top > fishBorder.bottom ||
-    hookBorder.bottom < fishBorder.hookBorder.right < fishBorder.left ||
-    top ||
-    hookBorder.left > fishBorder.right
-  );
 }
 
 function hookCatch() {
@@ -54,6 +59,7 @@ function hookCatch() {
     let isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
     if (isOverlap == true) {
       // insert here what happens when fish is caught
+      alert("VOITTO KOTIIN!!!")
       touchBorder = true;
     }
   }, 1);
