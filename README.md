@@ -6,12 +6,12 @@ Yu Yu Khaing, Inka Komulainen, Phirasin Puisto, Eetu Sarviranta
 ## 03.12.2026 
 
 Added today in paaohjelma.js (YU YU KHAING)
--points adding function
--different tools speed changing
--saving points for going through different pages
--Upgrade tools function and reducing points after buying tools 
--updateHook appearances function(different color) for item1,2,3.
--target point to 100 and if point reach alert you win! 
+- points adding function
+- different tools speed changing
+- saving points for going through different pages
+- Upgrade tools function and reducing points after buying tools 
+- updateHook appearances function(different color) for item1,2,3.
+- target point to 100 and if point reach alert you win! 
 
 ## 01.12.2026 
 
