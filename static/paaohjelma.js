@@ -1,9 +1,16 @@
 "use strict";
 let isPaused = false;
+<<<<<<< HEAD
+=======
+let isCatching = false;
+let isOverlap = null;
+let returningSpeed = 1; // normal speed is 1px/millisecond, increase to make faster
+>>>>>>> 0b13ea3c5888d8a70c4661523fa66476e7e436ad
 let timer = null;
 let points = 0;
 let targetpoints = 100; // set target points here
 let time = 30; // set time here
+<<<<<<< HEAD
 let selectedTool = "default";
 // hook code starts here
 function checkOverlap(hook) {
@@ -14,8 +21,36 @@ function checkOverlap(hook) {
     hookBorder.top > fishBorder.bottom ||
     hookBorder.bottom < fishBorder.hookBorder.right < fishBorder.left ||
     top ||
+=======
+
+// hook code starts here
+function checkOverlap(hook) {
+  const hookBorder = hook.getBoundingClientRect();
+  let fishBorder = null;
+  let fishArray = document.getElementsByClassName('fish'); 
+  if (fishArray == null) {
+    return
+  } else {
+    for (let fish of fishArray) {
+      fishBorder = fish.getBoundingClientRect(); 
+      let isTouching = !(hookBorder.top > fishBorder.bottom ||
+    hookBorder.right < fishBorder.left ||
+    hookBorder.bottom < fishBorder.top ||
+>>>>>>> 0b13ea3c5888d8a70c4661523fa66476e7e436ad
     hookBorder.left > fishBorder.right
-  );
+    )
+    if (isTouching == true) { 
+      let id = fish.id;
+      if (id == "smallfish") {
+        return 1;
+      } else if (id == "mediumfish") {
+        return 2;
+      } else if (id == "bigfish") {
+        return 3;
+      }
+    }}
+    return false;
+  }
 }
 
 function hookCatch() {
@@ -34,6 +69,7 @@ function hookCatch() {
       clearInterval(reel);
       hook.classList.remove("reel"); //check that style matches
       hook.classList.add("triangle-down");
+      isCatching = false;
       hookRotation();
     }
 
@@ -41,6 +77,7 @@ function hookCatch() {
       // insert here at which point reel returns
       touchBorder = true;
     }
+<<<<<<< HEAD
 
     if (touchBorder == false && selectedTool === "item1") {
             reelLength += 2; // reeling speed adjust here
@@ -55,10 +92,15 @@ function hookCatch() {
 
     if (touchBorder == false && selectedTool !== "item1" && selectedTool !== "item3") {
       reelLength += 1; // reeling speed adjust here
+=======
+    if (touchBorder == false) {
+      reelLength += 1; // casting speed adjust here
+>>>>>>> 0b13ea3c5888d8a70c4661523fa66476e7e436ad
     } else {
-      reelLength -= 1; // reeling speed adjust here
+      reelLength -= returningSpeed; // returning speed adjust here
     }
     
+<<<<<<< HEAD
 
 
     let isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
@@ -73,6 +115,21 @@ function hookCatch() {
       add_points(30); // add points for the caught fish
     } 
      
+=======
+    if (touchBorder == false) {
+      isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
+    }
+   
+    if (isOverlap == 1) {
+      alert("You caught a small fish"); // yo alice, when youre ready to hook up the points, replace the alerts
+      touchBorder == true;
+    } else if (isOverlap == 2) {
+      alert("You caught a medium fish");
+      touchBorder == true;
+    } else if (isOverlap == 3) {
+      alert("You caught a big fish");
+      touchBorder == true;
+>>>>>>> 0b13ea3c5888d8a70c4661523fa66476e7e436ad
     }
   }, 1);
 }
@@ -116,7 +173,10 @@ function hookRotation() {
   var gameScreen = document.getElementById("lake"); //stops the rotation when gamescreen clicked
   gameScreen.addEventListener("click", (event) => {
     clearInterval(rotator);
-    hookCatch();
+    if (isCatching == false) {
+      hookCatch();
+    }
+    isCatching = true;
   });
 }
 // hook code ends here
