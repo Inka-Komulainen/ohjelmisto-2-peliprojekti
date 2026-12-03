@@ -1,5 +1,7 @@
 "use strict";
 let isPaused = false;
+let isCatching = false;
+let returningSpeed = 1; // normal speed is 1, 0.5 is half slower, and 2 is 2x times faster
 let timer = null;
 let time = 30; // set time here
 
@@ -19,18 +21,23 @@ function checkOverlap(hook) {
     hookBorder.left > fishBorder.right
     )
     if (isTouching == true) { 
-      return true;
+      let id = fish.id;
+      if (id == "smallfish") {
+        return 1;
+      } else if (id == "mediumfish") {
+        return 2;
+      } else if (id == "bigfish") {
+        return 3;
+      }
     }}
     return false;
   }
-
 }
 
 function hookCatch() {
   let hook = document.getElementById("hook");
   hook.classList.remove("triangle-down"); // check that style matches
   hook.classList.add("reel");
-  
 
   let reelLength = 4;
   let touchBorder = false;
@@ -43,6 +50,7 @@ function hookCatch() {
       clearInterval(reel);
       hook.classList.remove("reel"); //check that style matches
       hook.classList.add("triangle-down");
+      isCatching = false;
       hookRotation();
     }
 
@@ -51,16 +59,21 @@ function hookCatch() {
       touchBorder = true;
     }
     if (touchBorder == false) {
-      reelLength += 1; // reeling speed adjust here
+      reelLength += 1; // casting speed adjust here
     } else {
-      reelLength -= 1; // reeling speed adjust here
+      reelLength -= returningSpeed; // returning speed adjust here
     }
 
     let isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
-    if (isOverlap == true) {
-      // insert here what happens when fish is caught
-      alert("VOITTO KOTIIN!!!")
-      touchBorder = true;
+    if (isOverlap == 1) {
+      alert("You caught a small fish"); // yo alice, when youre ready to hook up the points, replace the alerts
+      touchBorder == true;
+    } else if (isOverlap == 2) {
+      alert("You caught a medium fish");
+      touchBorder == true;
+    } else if (isOverlap == 3) {
+      alert("You caught a big fish");
+      touchBorder == true;
     }
   }, 1);
 }
@@ -94,7 +107,10 @@ function hookRotation() {
   var gameScreen = document.getElementById("lake"); //stops the rotation when gamescreen clicked
   gameScreen.addEventListener("click", (event) => {
     clearInterval(rotator);
-    hookCatch();
+    if (isCatching == false) {
+      hookCatch();
+    }
+    isCatching = true;
   });
 }
 // hook code ends here
