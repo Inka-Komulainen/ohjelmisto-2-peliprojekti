@@ -96,14 +96,14 @@ function hookCatch() {
     
       if (isOverlap !== false && isOverlap !== null){
         if (isOverlap == 1) {
-          alert("+10points"); 
-          add_points(10);
-        } else if (isOverlap == 2) {
-          alert("+20points");
+          alert("+20points"); 
           add_points(20);
+        } else if (isOverlap == 2) {
+          alert("-20points");
+          add_points(-20);
         } else if (isOverlap == 3) {
-          alert("+30points");
-          add_points(30);
+          alert("+50points");
+          add_points(50);
         }
          // Start returning immediately
             touchBorder = true;
@@ -192,7 +192,7 @@ function myMove() {
   const smallfish = {
     //information for every fish, with height and position information as well as id
     id: "smallfish",
-    speed: 2,
+    speed: 5,
     maxheight: 440,
     finpos: 887,
   };
@@ -204,7 +204,7 @@ function myMove() {
   };
   const bigfish = {
     id: "bigfish",
-    speed: 5,
+    speed: 2,
     maxheight: 406,
     finpos: 713,
   };
