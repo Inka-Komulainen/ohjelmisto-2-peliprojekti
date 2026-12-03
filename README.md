@@ -3,6 +3,15 @@
 Yu Yu Khaing, Inka Komulainen, Phirasin Puisto, Eetu Sarviranta
 
 # Versiohistoria
+## 03.12.2026 
+
+Added today in paaohjelma.js (YU YU KHAING)
+-points adding function
+-different tools speed changing
+-saving points for going through different pages
+-Upgrade tools function and reducing points after buying tools 
+-updateHook appearances function(different color) for item1,2,3.
+-target point to 100 and if point reach alert you win! 
 
 ## 01.12.2026 
 
@@ -12,7 +21,7 @@ Peli laitettu nettiin. Linkki: https://ohjelmisto-2-peliprojekti-1.onrender.com/
 
 Kalat liikkuvat start funktiosta. Pystyvät liikkumaan vasemmalle ja oikealle. (Eetu Sarviranta)
 
-Added pause box javascript whcih refer to pasue.html with pop up box style (overlay) on the main game screen. In the pox box includes these functions-resume button, restart button and exit button which will end the game and lead to the log in page(index.html). YU YU KHAING
+Added pause box functions in js and html in page2.html which refers to pop up box style (overlay) on the main game screen. In the pause box includes these functions-resume button, restart button and exit button which will end the game and lead to the log in page(index.html). (YU YU KHAING)
 
 ## 26.11.2026
 
@@ -44,7 +53,7 @@ Ajastin siirretty pääohjelma-tiedostoon. Aloitin koukun mekaniikkaa, jonka koo
 Kokeilin ajastimen tekemistä pelille. Tällä hetkellä erillisinä tiedostoina (timer-test.js ja timertest.html), kun testasin sen toimivuutta. (Siirrä tarvittaessa :D) Bigfish ja smallfish grafiikat lisätty. Bigfish väritystä tulee korjata yhteensopivaksi smallfishin kanssa, mutta valmis väliaikaiseen käyttöön. --Inka
 
 
-First page of HTML and background picture are added. The first page includes welcoming text and a short description and inputs of user name and age and start button. The first page prioritise the logo and picture view and clear version for user to register. Our fishing game is inspired by the Finnish style mökki fishing, so the background picture was created Finnish vibe.  (YU YU KHAING)
+First page of HTML and example background picture are added. The first page includes welcoming text and a short description and inputs of user name and age and start button. The first page prioritise the logo and picture view and clear version for user to register.(YU YU KHAING)
 
 
 Ensimmäinen versio sivun CSS:stä tehty. Indexin takagrafiikka sekä pelin logo lisätty sivun tiedostoihin. (Eetu Sarviranta)
