@@ -1,27 +1,13 @@
 "use strict";
 let isPaused = false;
-<<<<<<< HEAD
-=======
 let isCatching = false;
 let isOverlap = null;
 let returningSpeed = 1; // normal speed is 1px/millisecond, increase to make faster
->>>>>>> 0b13ea3c5888d8a70c4661523fa66476e7e436ad
 let timer = null;
-let points = 0;
+let selectedTool = localStorage.getItem("selectedTool") || "default";
+let points = Number(localStorage.getItem("points")) || 0;
 let targetpoints = 100; // set target points here
 let time = 30; // set time here
-<<<<<<< HEAD
-let selectedTool = "default";
-// hook code starts here
-function checkOverlap(hook) {
-  const hookBorder = hook.getBoundingClientRect();
-  const fishBorder = fish.getBoundingClientRect(); // check that this matches
-
-  return !(
-    hookBorder.top > fishBorder.bottom ||
-    hookBorder.bottom < fishBorder.hookBorder.right < fishBorder.left ||
-    top ||
-=======
 
 // hook code starts here
 function checkOverlap(hook) {
@@ -36,7 +22,6 @@ function checkOverlap(hook) {
       let isTouching = !(hookBorder.top > fishBorder.bottom ||
     hookBorder.right < fishBorder.left ||
     hookBorder.bottom < fishBorder.top ||
->>>>>>> 0b13ea3c5888d8a70c4661523fa66476e7e436ad
     hookBorder.left > fishBorder.right
     )
     if (isTouching == true) { 
@@ -62,6 +47,8 @@ function hookCatch() {
   let touchBorder = false;
 
   const reel = setInterval(function () {
+    if (isPaused) 
+      return;
     hook.style.height = reelLength + "px";
 
     if (reelLength < 4) {
@@ -71,76 +58,70 @@ function hookCatch() {
       hook.classList.add("triangle-down");
       isCatching = false;
       hookRotation();
+      return;
     }
+    // Set return speed depending on selected tool
+    if (selectedTool === "item1") {
+          returningSpeed = 2;
+    }
+    else if (selectedTool === "item3") {
+          returningSpeed = 3;
+    }
+    else {
+          returningSpeed = 1;
+      }
 
     if (reelLength == 550) {
-      // insert here at which point reel returns
-      touchBorder = true;
-    }
-<<<<<<< HEAD
-
-    if (touchBorder == false && selectedTool === "item1") {
-            reelLength += 2; // reeling speed adjust here
-      } else {
-            reelLength -= 2; // reeling speed adjust here
-      }
-    if (touchBorder == false && selectedTool === "item3") {
-            reelLength += 3; // reeling speed adjust here
-      } else {
-            reelLength -= 3; // reeling speed adjust here
-      }
-
-    if (touchBorder == false && selectedTool !== "item1" && selectedTool !== "item3") {
-      reelLength += 1; // reeling speed adjust here
-=======
-    if (touchBorder == false) {
-      reelLength += 1; // casting speed adjust here
->>>>>>> 0b13ea3c5888d8a70c4661523fa66476e7e436ad
-    } else {
-      reelLength -= returningSpeed; // returning speed adjust here
-    }
+          // insert here at which point reel returns
+          touchBorder = true;
+        }
+        //Move the reel
+    if (touchBorder === false) {
+        if (selectedTool === "item1") {
+            reelLength += 2;
+        } 
+        else if (selectedTool === "item3") {
+            reelLength += 3;
+        } 
+        else {
+            reelLength += 1;
+        }
+    }   
+    else {
+        reelLength -= returningSpeed;
+    }      
     
-<<<<<<< HEAD
-
-
-    let isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
-    if (isOverlap == true) {
-      // insert here what happens when fish is caught
-      touchBorder = true;
-      if (fish.id === "smallfish") {
-      add_points(10); // add points for the caught fish
-    }else if (fish.id === "mediumfish") {
-      add_points(20); // add points for the caught fish
-    }else if (fish.id === "bigfish") {
-      add_points(30); // add points for the caught fish
-    } 
-     
-=======
     if (touchBorder == false) {
       isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
+    
+      if (isOverlap !== false && isOverlap !== null){
+        if (isOverlap == 1) {
+          alert("+10points"); 
+          add_points(10);
+        } else if (isOverlap == 2) {
+          alert("+20points");
+          add_points(20);
+        } else if (isOverlap == 3) {
+          alert("+30points");
+          add_points(30);
+        }
+         // Start returning immediately
+            touchBorder = true;
+      }
     }
-   
-    if (isOverlap == 1) {
-      alert("You caught a small fish"); // yo alice, when youre ready to hook up the points, replace the alerts
-      touchBorder == true;
-    } else if (isOverlap == 2) {
-      alert("You caught a medium fish");
-      touchBorder == true;
-    } else if (isOverlap == 3) {
-      alert("You caught a big fish");
-      touchBorder == true;
->>>>>>> 0b13ea3c5888d8a70c4661523fa66476e7e436ad
-    }
-  }, 1);
+
+}, 1);
 }
 
 function add_points(number) {
-  if (points >= targetpoints) {
-    alert("You have reached the target points!");
-    return;
-  }
     points += number;
+    //To show the remaining points while going through different html pages
+    localStorage.setItem("points", points);
     document.getElementById("score").innerHTML = points;
+
+    if (points >= targetpoints) {
+        alert("You Win! You have reached the target points!");
+    }
 }
 
 
@@ -148,7 +129,9 @@ function hookRotation() {
   let degree = 0;
   let timesLeft = 0;
   let timesRight = 0;
-  var rotator = setInterval(function () { // please keep here and as var, breaks code otherwise :'D
+  var rotator = setInterval(function () { 
+    if (isPaused) 
+        return;
     let hook = document.getElementById("hook");
     hook.style.transform = `rotate(${degree}deg)`;
 
@@ -326,7 +309,7 @@ function restartGame() {
     // Hide pause menu
     pauseoff();
     // Remove previous saved game
-    localStorage.removeItem("GoFish"); 
+    localStorage.removeItem("points"); 
     //Reset to new game
     window.location.href = "gofish_page2.html";
   
@@ -362,53 +345,50 @@ document.getElementById("Exit").addEventListener(
 
 
 function upgradeTool(tool, cost) {
-    // Check if player has enough points
+
     if (points < cost) {
         alert("You don't have enough points!");
         return;
     }
     points -= cost;
     selectedTool = tool;
-    // Update score on screen
-    document.getElementById("score").innerHTML = points;
-    // Update hook appearance
-    updateHook();
-    // Save game progress
-    //game_save();
-    alert("Tool is upgraded!");
-}
 
+    //To show the remaining points while going through different html pages
+    localStorage.setItem("points", points);
+    localStorage.setItem("selectedTool", selectedTool);
+    // Update score if it exists
+    const scoreDisplay = document.getElementById("score");
+
+    if (scoreDisplay) {
+        scoreDisplay.innerHTML = points;
+    }
+    alert("Tool is now upgraded!");
+    updateHook();
+    
+}
 
 // Update hook appearance
 function updateHook() {
     const hook = document.getElementById("hook");
+
     if (selectedTool === "item1") {
-        hook.innerHTML = `<div style=
- "width: 0;
-  height: 0;
-  border-left: 25px solid transparent;
-  border-right: 25px solid transparent;
-  border-top: 50px solid #d11a1a;
-  transform: rotate(0deg);"></div>`;
+        hook.style.borderTopColor = "red";
 
     } else if (selectedTool === "item2") {
-        hook.innerHTML = `<div style=
- "width: 0;
-  height: 0;
-  border-left: 25px solid transparent;
-  border-right: 25px solid transparent;
-  border-top: 50px solid #555;
-  transform: rotate(0deg);"></div>`;
+        hook.style.borderTopColor = "blue";
+
     } else if (selectedTool === "item3") {
-        hook.innerHTML = `<div style=
- "width: 0;
-  height: 0;
-  border-left: 25px solid transparent;
-  border-right: 25px solid transparent;
-  border-top: 50px solid #1fab1d;
-  transform: rotate(0deg);"></div>`;
-    } else {
-        hook.innerHTML = "";
+        hook.style.borderTopColor = "green";
     }
 }
+const scoreDisplay = document.getElementById("score");
 
+if (scoreDisplay) {
+    scoreDisplay.innerHTML = points;
+}
+
+const hook = document.getElementById("hook");
+
+if (hook) {
+    updateHook();
+}
