@@ -1,7 +1,8 @@
 "use strict";
 let isPaused = false;
 let isCatching = false;
-let returningSpeed = 1; // normal speed is 1, 0.5 is half slower, and 2 is 2x times faster
+let isOverlap = null;
+let returningSpeed = 1; // normal speed is 1px/millisecond, increase to make faster
 let timer = null;
 let time = 30; // set time here
 
@@ -63,8 +64,11 @@ function hookCatch() {
     } else {
       reelLength -= returningSpeed; // returning speed adjust here
     }
-
-    let isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
+    
+    if (touchBorder == false) {
+      isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
+    }
+   
     if (isOverlap == 1) {
       alert("You caught a small fish"); // yo alice, when youre ready to hook up the points, replace the alerts
       touchBorder == true;

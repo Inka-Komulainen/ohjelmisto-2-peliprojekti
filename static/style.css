@@ -28,7 +28,8 @@ h2 {
 /*index css*/
 
 #formbody {
-  background-image: linear-gradient(#1CB5E0 0%, #000851 100%);
+  background-image: url("visuals/intropage2.png")
+  /*linear-gradient(#1CB5E0 0%, #000851 100%);*/
 }
 
 .welcome {
