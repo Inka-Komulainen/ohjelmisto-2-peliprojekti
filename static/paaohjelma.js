@@ -392,3 +392,9 @@ const hook = document.getElementById("hook");
 if (hook) {
     updateHook();
 }
+
+function endGame(points) {
+    if (points > 300) {
+      
+    }
+}
