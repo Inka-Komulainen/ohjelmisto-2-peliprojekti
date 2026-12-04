@@ -3,7 +3,7 @@
 # Go Fish
 
 # Game idea and objective
-You are a fisherman, and all you know is that you must fish. You have your hook on the pier, and fish swim past. You swing your hook when it is aligned the way you want, and if the hook catches a fish you succeed. Each fish you catch gains you points. Each level has a point target. If you do not earn the points in the time limit, you fail the level and must restart. If you beat level 5, you beat the game!
+You are a fisherman, and all you know is that you must fish. You have your hook on the pier, and fish swim past. You swing your hook when it is aligned the way you want, and if the hook catches a fish you succeed. Each fish you catch affects your point total. Each level has a point target. If you do not earn the points in the time limit, you fail the level and must restart. If you beat level 5, you beat the game!
 
 Every level has a time limit of 30 seconds.
 
