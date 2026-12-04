@@ -3,15 +3,15 @@
 # Go Fish
 
 # Game idea and objective
-You are a fisherman, and all you know is that you must fish. You have your hook on the pier, and fish swim past. You swing your hook when it is aligned the way you want, and if the hook catches a fish you succeed. Each fish you catch gains you points. Each level has a point target. If you do not earn the points in the time limit, you fail the level and must restart. If you beat level 5, you beat the game!
+You are a fisherman, and all you know is that you must fish. You have your hook on the pier, and fish swim past. You swing your hook when it is aligned the way you want, and if the hook catches a fish you succeed. Each fish you catch affects your point total. Each level has a point target. If you do not earn the points in the time limit, you fail the level and must restart. If you beat level 5, you beat the game!
 
 Every level has a time limit of 30 seconds.
 
-Level 1: 50 points
-Level 2: 100 points
-Level 3: 150 points
-Level 4: 200 points
-Level 5: 250 points
+Level 1: 100 points
+Level 2: 200 points
+Level 3: 300 points
+Level 4: 400 points
+Level 5: 500 points
 
 Any points you get during a level you get to keep for upgrades, such as faster hook speed. Player profiles are saved in the backend.
 
@@ -27,7 +27,9 @@ Main feature which the player has control over is the hook. The hook rotates in 
 wip
 
 # How to run this application
-wip
+Run app.py, and open index.html. The game opens to a form, input your name and age. If you are at least 12 years old, the game will open. Press "start game" to start the game.
+
+Or go to the website https://ohjelmisto-2-peliprojekti-1.onrender.com/. The game is hosted there and will start in the same way.
 
 # Team members and division of work
 
@@ -49,40 +51,42 @@ Work includes CSS-styling, UI design, readme, functions for fish movement
 
 # Program tree
 
--├── static
--│   ├── fish-code
--│   │   ├── fish-logic.js
--│   │   ├── test.html
--│   │   └── testcss.css
--│   ├── visuals
--│   │   ├── bigfish1.png
--│   │   ├── favicon.ico
--│   │   ├── game_beach.png
--│   │   ├── game_lake.png
--│   │   ├── game-beach1.png
--│   │   ├── game-lake1.png
--│   │   ├── gofish_logo.png
--│   │   ├── gofish_pic1.png
--│   │   ├── gofish-logo1.png
--│   │   ├── intropage2.png
--│   │   ├── mediumfish1.png
--│   │   ├── smallfish1.png
--│   │   ├── tool_1.png
--│   │   ├── tool_2.png
--│   │   └── tool_3.png
--│   ├── gofish_page2.html
--│   ├── gofish_page3.html
--│   ├── gofish_page4.html
--│   ├── gofish_page5.html
--│   ├── index.html
--│   ├── inka-test.js
--│   ├── inkatest.html
--│   ├── paaohjelma.js
--│   ├── style.css
--│   └── userinfo.json
--├── app.py
--├── README.md
--└── requirements.txt
+```
+ ├── static
+ │   ├── fish-code
+ │   │   ├── fish-logic.js
+ │   │   ├── test.html
+ │   │   └── testcss.css
+ │   ├── visuals
+ │   │   ├── bigfish1.png
+ │   │   ├── favicon.ico
+ │   │   ├── game_beach.png
+ │   │   ├── game_lake.png
+ │   │   ├── game-beach1.png
+ │   │   ├── game-lake1.png
+ │   │   ├── gofish_logo.png
+ │   │   ├── gofish_pic1.png
+ │   │   ├── gofish-logo1.png
+ │   │   ├── intropage2.png
+ │   │   ├── mediumfish1.png
+ │   │   ├── smallfish1.png
+ │   │   ├── tool_1.png
+ │   │   ├── tool_2.png
+ │   │   └── tool_3.png
+ │   ├── gofish_page2.html
+ │   ├── gofish_page3.html
+ │   ├── gofish_page4.html
+ │   ├── gofish_page5.html
+ │   ├── index.html
+ │   ├── inka-test.js
+ │   ├── inkatest.html
+ │   ├── paaohjelma.js
+ │   ├── style.css
+ │   └── userinfo.json
+ ├── app.py
+ ├── README.md
+ └── requirements.txt
+```
 
 # Version history
 ## 03.12.2026 
