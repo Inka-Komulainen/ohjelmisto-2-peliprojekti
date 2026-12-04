@@ -49,40 +49,40 @@ Work includes CSS-styling, UI design, readme, functions for fish movement
 
 # Program tree
 
- ├── static
- │   ├── fish-code
- │   │   ├── fish-logic.js
- │   │   ├── test.html
- │   │   └── testcss.css
- │   ├── visuals
- │   │   ├── bigfish1.png
- │   │   ├── favicon.ico
- │   │   ├── game_beach.png
- │   │   ├── game_lake.png
- │   │   ├── game-beach1.png
- │   │   ├── game-lake1.png
- │   │   ├── gofish_logo.png
- │   │   ├── gofish_pic1.png
- │   │   ├── gofish-logo1.png
- │   │   ├── intropage2.png
- │   │   ├── mediumfish1.png
- │   │   ├── smallfish1.png
- │   │   ├── tool_1.png
- │   │   ├── tool_2.png
- │   │   └── tool_3.png
- │   ├── gofish_page2.html
- │   ├── gofish_page3.html
- │   ├── gofish_page4.html
- │   ├── gofish_page5.html
- │   ├── index.html
- │   ├── inka-test.js
- │   ├── inkatest.html
- │   ├── paaohjelma.js
- │   ├── style.css
- │   └── userinfo.json
- ├── app.py
- ├── README.md
- └── requirements.txt
+-├── static
+-│   ├── fish-code
+-│   │   ├── fish-logic.js
+-│   │   ├── test.html
+-│   │   └── testcss.css
+-│   ├── visuals
+-│   │   ├── bigfish1.png
+-│   │   ├── favicon.ico
+-│   │   ├── game_beach.png
+-│   │   ├── game_lake.png
+-│   │   ├── game-beach1.png
+-│   │   ├── game-lake1.png
+-│   │   ├── gofish_logo.png
+-│   │   ├── gofish_pic1.png
+-│   │   ├── gofish-logo1.png
+-│   │   ├── intropage2.png
+-│   │   ├── mediumfish1.png
+-│   │   ├── smallfish1.png
+-│   │   ├── tool_1.png
+-│   │   ├── tool_2.png
+-│   │   └── tool_3.png
+-│   ├── gofish_page2.html
+-│   ├── gofish_page3.html
+-│   ├── gofish_page4.html
+-│   ├── gofish_page5.html
+-│   ├── index.html
+-│   ├── inka-test.js
+-│   ├── inkatest.html
+-│   ├── paaohjelma.js
+-│   ├── style.css
+-│   └── userinfo.json
+-├── app.py
+-├── README.md
+-└── requirements.txt
 
 # Version history
 ## 03.12.2026 
