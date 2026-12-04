@@ -121,6 +121,7 @@ function add_points(number) {
 
     if (points >= targetpoints) {
         document.getElementById("endgame").style.display = "flex";
+        
         localStorage.removeItem("points");
 
 
