@@ -6,7 +6,7 @@ let returningSpeed = 1; // normal speed is 1px/millisecond, increase to make fas
 let timer = null;
 let selectedTool = localStorage.getItem("selectedTool") || "default";
 let points = Number(localStorage.getItem("points")) || 0;
-let targetpoints = 100; // set target points here
+let targetpoints = 20; // set target points here
 let time = 30; // set time here
 
 // hook code starts here
@@ -120,10 +120,15 @@ function add_points(number) {
     document.getElementById("score").innerHTML = points;
 
     if (points >= targetpoints) {
-        alert("You Win! You have reached the target points!");
+        document.getElementById("endgame").style.display = "flex";
+        localStorage.removeItem("points");
+
+
+
+
+        /*alert("You Win! You have reached the target points!")*/;
     }
 }
-
 
 function hookRotation() {
   let degree = 0;
@@ -343,6 +348,10 @@ document.getElementById("restart_button").addEventListener(
 document.getElementById("Exit").addEventListener(
     "click", exitGame);
 
+document.getElementById("restart_button1").addEventListener("click", restartGame);
+
+document.getElementById("Exit1").addEventListener("click", exitGame);
+
 
 function upgradeTool(tool, cost) {
 
@@ -393,8 +402,3 @@ if (hook) {
     updateHook();
 }
 
-function endGame(points) {
-    if (points > 300) {
-      
-    }
-}
