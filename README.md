@@ -7,11 +7,11 @@ You are a fisherman, and all you know is that you must fish. You have your hook 
 
 Every level has a time limit of 30 seconds.
 
-Level 1: 50 points
-Level 2: 100 points
-Level 3: 150 points
-Level 4: 200 points
-Level 5: 250 points
+Level 1: 100 points
+Level 2: 200 points
+Level 3: 300 points
+Level 4: 400 points
+Level 5: 500 points
 
 Any points you get during a level you get to keep for upgrades, such as faster hook speed. Player profiles are saved in the backend.
 
