@@ -27,7 +27,9 @@ Main feature which the player has control over is the hook. The hook rotates in 
 wip
 
 # How to run this application
-wip
+Run app.py, and open index.html. The game opens to a form, input your name and age. If you are at least 12 years old, the game will open. Press "start game" to start the game.
+
+Or go to the website https://ohjelmisto-2-peliprojekti-1.onrender.com/. The game is hosted there and will start in the same way.
 
 # Team members and division of work
 
@@ -49,40 +51,42 @@ Work includes CSS-styling, UI design, readme, functions for fish movement
 
 # Program tree
 
--├── static
--│   ├── fish-code
--│   │   ├── fish-logic.js
--│   │   ├── test.html
--│   │   └── testcss.css
--│   ├── visuals
--│   │   ├── bigfish1.png
--│   │   ├── favicon.ico
--│   │   ├── game_beach.png
--│   │   ├── game_lake.png
--│   │   ├── game-beach1.png
--│   │   ├── game-lake1.png
--│   │   ├── gofish_logo.png
--│   │   ├── gofish_pic1.png
--│   │   ├── gofish-logo1.png
--│   │   ├── intropage2.png
--│   │   ├── mediumfish1.png
--│   │   ├── smallfish1.png
--│   │   ├── tool_1.png
--│   │   ├── tool_2.png
--│   │   └── tool_3.png
--│   ├── gofish_page2.html
--│   ├── gofish_page3.html
--│   ├── gofish_page4.html
--│   ├── gofish_page5.html
--│   ├── index.html
--│   ├── inka-test.js
--│   ├── inkatest.html
--│   ├── paaohjelma.js
--│   ├── style.css
--│   └── userinfo.json
--├── app.py
--├── README.md
--└── requirements.txt
+```
+ ├── static
+ │   ├── fish-code
+ │   │   ├── fish-logic.js
+ │   │   ├── test.html
+ │   │   └── testcss.css
+ │   ├── visuals
+ │   │   ├── bigfish1.png
+ │   │   ├── favicon.ico
+ │   │   ├── game_beach.png
+ │   │   ├── game_lake.png
+ │   │   ├── game-beach1.png
+ │   │   ├── game-lake1.png
+ │   │   ├── gofish_logo.png
+ │   │   ├── gofish_pic1.png
+ │   │   ├── gofish-logo1.png
+ │   │   ├── intropage2.png
+ │   │   ├── mediumfish1.png
+ │   │   ├── smallfish1.png
+ │   │   ├── tool_1.png
+ │   │   ├── tool_2.png
+ │   │   └── tool_3.png
+ │   ├── gofish_page2.html
+ │   ├── gofish_page3.html
+ │   ├── gofish_page4.html
+ │   ├── gofish_page5.html
+ │   ├── index.html
+ │   ├── inka-test.js
+ │   ├── inkatest.html
+ │   ├── paaohjelma.js
+ │   ├── style.css
+ │   └── userinfo.json
+ ├── app.py
+ ├── README.md
+ └── requirements.txt
+```
 
 # Version history
 ## 03.12.2026 
