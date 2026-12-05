@@ -120,8 +120,10 @@ function add_points(number) {
     document.getElementById("score").innerHTML = points;
 
     if (points >= targetpoints) {
+      if (isPaused)
+        return;
+        isPaused = true;
         document.getElementById("endgame").style.display = "flex";
-        
         localStorage.removeItem("points");
 
 
