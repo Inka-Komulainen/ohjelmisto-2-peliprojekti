@@ -277,11 +277,17 @@ function myMove() {
 
 var game_start = document.getElementById('start')
 
+const gameStartButton = document.getElementById('start');
+gameStartButton.addEventListener('click', function() {
+  gameStartButton.disabled = true;
+})
+
 function gamestart(){
   myMove();
   startTimer();
   hookRotation();
 }
+
 
 
 
