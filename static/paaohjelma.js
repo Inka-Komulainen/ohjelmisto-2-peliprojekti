@@ -6,6 +6,7 @@ let returningSpeed = 1; // normal speed is 1px/millisecond, increase to make fas
 let timer = null;
 let selectedTool = localStorage.getItem("selectedTool") || "default";
 let level = Number(localStorage.getItem("level")) || 1; // set level here
+let points = Number(localStorage.getItem("points")) || 0;
 let targetpoints = Number(localStorage.getItem("targetpoints")) || 100; // set target points here
 let time = 30; // set time here
 
