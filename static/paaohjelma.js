@@ -5,15 +5,15 @@ let isOverlap = null;
 let returningSpeed = 1; // normal speed is 1px/millisecond, increase to make faster
 let timer = null;
 let selectedTool = localStorage.getItem("selectedTool") || "default";
-let points = Number(localStorage.getItem("points")) || 0;
-let targetpoints = 20; // set target points here
+let level = Number(localStorage.getItem("level")) || 1; // set level here
+let targetpoints = Number(localStorage.getItem("targetpoints")) || 100; // set target points here
 let time = 30; // set time here
 
 // hook code starts here
 function checkOverlap(hook) {
   const hookBorder = hook.getBoundingClientRect();
   let fishBorder = null;
-  let fishArray = document.getElementsByClassName('fish'); 
+  let fishArray = document.getElementsByClassName("fish"); 
   if (fishArray == null) {
     return;
   } else {
