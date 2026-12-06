@@ -238,6 +238,7 @@ function getRandomInt(min, max) {
   return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); // The maximum is exclusive and the minimum is inclusive
 }
 
+let fishCall = null;
 var id = null;
 function myMove() {
   const smallfish = {
@@ -261,54 +262,51 @@ function myMove() {
   };
 
   const fishlist = [smallfish, mediumfish, bigfish]; //every fish listed for random selection
+  fishCall = setInterval(function () {
+    const fishselect = fishlist[getRandomInt(0, 3)];
 
-  const fishselect = fishlist[getRandomInt(0, 3)];
+    var elem = document.createElement("div");
+    elem.id = `${fishselect.id}`;
+    elem.classList.add("fish");
+    var parent = document.getElementById("lake");
+    parent.appendChild(elem);
+    elem.style.top = getRandomInt(0, `${fishselect.maxheight}`) + "px";
+    const rightorleft = getRandomInt(0, 2);
 
-  var elem = document.createElement("div");
-  elem.id = `${fishselect.id}`;
-  elem.classList.add('fish');
-  var parent = document.getElementById("lake");
-  parent.appendChild(elem);
-  elem.style.top = getRandomInt(0, `${fishselect.maxheight}`) + "px";
-  const rightorleft = getRandomInt(0,2);
-  
-  switch (rightorleft) {
-    case 0:
-      var pos = 0; //start from very leftmost position
-      id = setInterval(moveright, `${fishselect.speed}`);
-      break
-    
-    case 1:
-      var pos = `${fishselect.finpos}`; //start from the very rightmost position
-      elem.style.transform = 'scaleX(-1)';
-      id = setInterval(moveleft, `${fishselect.speed}`);
-  }
-  
-  function moveright() {
-    // for pause and resume fish movements
-     if (isPaused || time === 0 ) 
-        return;
-    if (pos == `${fishselect.finpos}`) {
-      //if fish position close enough to edge, get rid of element
-      parent.removeChild(elem);
-      
-    } else {
-      pos++;
-      elem.style.left = pos + "px";
+    switch (rightorleft) {
+      case 0:
+        var pos = 0; //start from very leftmost position
+        id = setInterval(moveright, `${fishselect.speed}`);
+        break;
+
+      case 1:
+        var pos = `${fishselect.finpos}`; //start from the very rightmost position
+        elem.style.transform = "scaleX(-1)";
+        id = setInterval(moveleft, `${fishselect.speed}`);
     }
-  }
-  function moveleft() {
-     // for pause and resume fish movements
-     if (isPaused || time === 0) 
-        return;
-    if (pos == 0) {
-      parent.removeChild(elem);
-      
-    } else {
-      pos--;
-      elem.style.left = pos + "px";
+
+    function moveright() {
+      // for pause and resume fish movements
+      if (isPaused || time === 0) return;
+      if (pos == `${fishselect.finpos}`) {
+        //if fish position close enough to edge, get rid of element
+        elem.style.display = 'none';
+      } else {
+        pos++;
+        elem.style.left = pos + "px";
+      }
     }
-  }
+    function moveleft() {
+      // for pause and resume fish movements
+      if (isPaused || time === 0) return;
+      if (pos == 0) {
+        elem.style.display = 'none';
+      } else {
+        pos--;
+        elem.style.left = pos + "px";
+      }
+    }
+  }, 1000);
 }
 
     function login(){
