@@ -27,11 +27,20 @@ function checkOverlap(hook) {
     if (isTouching == true) { 
       let id = fish.id;
       if (id == "smallfish") {
-        return 1;
+        add_points(20);
+        if (selectedTool != "item2"){
+          return true;
+        }
       } else if (id == "mediumfish") {
-        return 2;
+        add_points(-20);
+        if (selectedTool != "item2"){
+          return true;
+        }
       } else if (id == "bigfish") {
-        return 3;
+        add_points(50);
+        if (selectedTool != "item2"){
+          return true;
+        }
       }
     }}
     return false;
@@ -41,7 +50,11 @@ function checkOverlap(hook) {
 function hookCatch() {
   let hook = document.getElementById("hook");
   hook.classList.remove("triangle-down"); // check that style matches
-  hook.classList.add("reel");
+  if (selectedTool == "item2") {
+    hook.classList.add("net");
+  } else {
+    hook.classList.add("reel");
+  }
 
   let reelLength = 4;
   let touchBorder = false;
@@ -54,7 +67,11 @@ function hookCatch() {
     if (reelLength < 4) {
       // when reel is back at starting position, it starts the rotation again
       clearInterval(reel);
-      hook.classList.remove("reel"); //check that style matches
+      if (selectedTool == "item2") {
+        hook.classList.remove("net");
+      } else {
+        hook.classList.remove("reel"); //check that style matches
+      }
       hook.classList.add("triangle-down");
       isCatching = false;
       hookRotation();
@@ -71,7 +88,7 @@ function hookCatch() {
           returningSpeed = 1;
       }
 
-    if (reelLength == 550) {
+    if (reelLength >= 550) {
           // insert here at which point reel returns
           touchBorder = true;
         }
@@ -79,6 +96,9 @@ function hookCatch() {
     if (touchBorder === false) {
         if (selectedTool === "item1") {
             reelLength += 2;
+        } 
+        else if (selectedTool === "item2") {
+            reelLength += 5;
         } 
         else if (selectedTool === "item3") {
             reelLength += 3;
@@ -91,22 +111,11 @@ function hookCatch() {
         reelLength -= returningSpeed;
     }      
     
-    if (touchBorder == false) {
+    if ((touchBorder == false && selectedTool != "item2") || (selectedTool == "item2" && reelLength == 550)) {
       isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
     
       if (isOverlap !== false && isOverlap !== null){
-        if (isOverlap == 1) {
-          alert("+20points"); 
-          add_points(20);
-        } else if (isOverlap == 2) {
-          alert("-20points");
-          add_points(-20);
-        } else if (isOverlap == 3) {
-          alert("+50points");
-          add_points(50);
-        }
-         // Start returning immediately
-            touchBorder = true;
+        touchBorder = true;
       }
     }
 
