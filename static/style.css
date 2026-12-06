@@ -131,11 +131,13 @@ nav a {
   border-right: 25px solid transparent;
   border-top: 50px solid #3e3e3e;
   transform: rotate(0deg);
+  opacity: 100%;
 }
 
 .reel {
 position:absolute; 
 top: 50%;
+margin-left: 25px;
 width: 4px;
 height: 4px;
 transform-origin: top center;
@@ -153,7 +155,7 @@ height: 4px;
 transform-origin: top center;
 border-radius: 4px;
 transform: rotate(0deg); 
-background-color: #3e3e3e;
+background-color: blue;
 opacity: 50%;
 z-index: 2;
 }
@@ -261,8 +263,8 @@ z-index: 2;
   position: fixed; /* Sit on top of the page content */
  /* Hidden by default */
   display: none; /* changes to flex when pauseOn() activates */
-  width: 40%; /* Full width (cover the whole page) */
-  height: 30%; /* Full height (cover the whole page) */
+  width: 40%; 
+  height: 30%;
   top: 50%;
   left: 50%;
   transform: translate(-50%,-50%);
@@ -281,8 +283,8 @@ z-index: 2;
   height:30%;
   top:50%;
   left:50%;
-  transform:translate(-50%,50%);
-  background-color:rgba(78, 123, 173, 0.8);
+  transform:translate(-50%,-50%);
+  background-color:rgba(74, 87, 229, 0.916);
   z-index:2;
   cursor:pointer;
   flex-direction:column;

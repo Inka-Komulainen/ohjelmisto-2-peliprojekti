@@ -5,7 +5,7 @@ let isOverlap = null;
 let returningSpeed = 1; // normal speed is 1px/millisecond, increase to make faster
 let timer = null;
 let selectedTool = localStorage.getItem("selectedTool") || "default";
-let points = Number(localStorage.getItem("points")) || 80;
+let points = Number(localStorage.getItem("points")) || 0;
 let level = Number(localStorage.getItem("level")) || 1; // set level here
 let targetpoints = Number(localStorage.getItem("targetpoints")) || 100; // set target points here
 let time = 30; // set time here
@@ -67,7 +67,7 @@ function hookCatch() {
     }else if (selectedTool === "item2") {
           returningSpeed = 3;
     }else if (selectedTool === "item3") {
-          returningSpeed = 3.5;
+          returningSpeed = 3.9;
     }
     else {
           returningSpeed = 1;
@@ -85,7 +85,7 @@ function hookCatch() {
             reelLength += 3;
         }  
         else if (selectedTool == "item3") {
-            reelLength += 3.5;
+            reelLength += 3.9;
         } 
         else {
             reelLength += 1;
@@ -101,13 +101,13 @@ function hookCatch() {
       if (isOverlap !== false && isOverlap !== null){
         if (isOverlap == 1) {
           alert("+20points"); 
-          add_points(50);
+          add_points(20);
         } else if (isOverlap == 2) {
-          alert("+80points");
-          add_points(80);
+          alert("-20points");
+          add_points(-20);
         } else if (isOverlap == 3) {
-          alert("+90points");
-          add_points(90);
+          alert("+50points");
+          add_points(50);
         }
          // Start returning immediately
             touchBorder = true;
