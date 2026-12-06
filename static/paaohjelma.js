@@ -5,7 +5,7 @@ let isOverlap = null;
 let returningSpeed = 1; // normal speed is 1px/millisecond, increase to make faster
 let timer = null;
 let selectedTool = localStorage.getItem("selectedTool") || "default";
-let points = Number(localStorage.getItem("points")) || 0;
+let points = Number(localStorage.getItem("points")) || 80;
 let level = Number(localStorage.getItem("level")) || 1; // set level here
 let targetpoints = Number(localStorage.getItem("targetpoints")) || 100; // set target points here
 let time = 30; // set time here
@@ -100,14 +100,14 @@ function hookCatch() {
     
       if (isOverlap !== false && isOverlap !== null){
         if (isOverlap == 1) {
-          alert("+10points"); 
-          add_points(10);
+          alert("+20points"); 
+          add_points(50);
         } else if (isOverlap == 2) {
-          alert("+20points");
-          add_points(20);
+          alert("+80points");
+          add_points(80);
         } else if (isOverlap == 3) {
-          alert("+30points");
-          add_points(30);
+          alert("+90points");
+          add_points(90);
         }
          // Start returning immediately
             touchBorder = true;
@@ -124,30 +124,52 @@ function add_points(number) {
     document.getElementById("score").innerHTML = points;
    
     if (points >= targetpoints) {
-      alert("Level up! You are now at level: " + level + "you got: " + points + "points");
-      levelUp();
+       levelUp();
+       if (level < 4) {
+          alert(
+            "🎯 Target Hit! 🎯\n" +
+            "🚀 Level Up! You have reached Level " + level + "!\n" +
+            "🏆 You earned " + points + " points!\n" +
+            "🪝 Go to update your fish hook in tools! "
+          );
     } 
+}
 }
 
 function levelUp() {
     level += 1;
     targetpoints += 100;
-    clearInterval(timer);
-    //clearInterval(rotator);
-    timer = 30; // reset timer for next level
     if (level == 4) {
-      alert("You win! You have completed all levels!");
-      restartGame();
+      //alert("You win! You have completed all levels!");
+      isPaused = true;
+      document.getElementById("endgame").style.display = "flex";
+      localStorage.removeItem("level");
+      localStorage.removeItem("targetpoints");
+      localStorage.removeItem("points");
       return;
     }
     localStorage.setItem("level", level);
     localStorage.setItem("targetpoints", targetpoints);
-    document.getElementById("timer").innerHTML = timer + "s";
-    document.getElementById("score").innerHTML = points;
-    document.getElementById("target").innerHTML = targetpoints;
-    document.getElementById("level").innerHTML = level;
+    localStorage.setItem("points", points);
+    restartLevel();
     
 }
+
+function restartLevel() {
+    // Stop the timer
+    if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+    }
+    // Reset game status
+    isPaused = false;
+    isCatching = false;
+    isOverlap = null;
+    // Reset time
+    time = 30;
+    window.location.href = "gofish_page2.html";
+}
+
 
 function hookRotation() {
   let degree = 0;
@@ -189,8 +211,10 @@ function hookRotation() {
 // hook code ends here
 
 function startTimer() {
-  if (timer !== null)
-    return;
+  if (timer !== null){
+    clearInterval(timer); // Clear any existing timer before starting a new one
+  }
+  time = 30; // Reset time to 30 seconds
   timer = setInterval(function () {
     if (isPaused)
         return;
@@ -201,8 +225,8 @@ function startTimer() {
       // time over
       clearInterval(timer);
       timerDisplay.innerHTML = "time over!"; 
-        alert("Time up! Game over!");
-        restartGame();
+        alert("Game Over😞 — Play Again!");
+        restartLevel();
     }
   }, 1000);
 }
@@ -219,7 +243,7 @@ function myMove() {
   const smallfish = {
     //information for every fish, with height and position information as well as id
     id: "smallfish",
-    speed: 2,
+    speed: 5,
     maxheight: 440,
     finpos: 887,
   };
@@ -231,7 +255,7 @@ function myMove() {
   };
   const bigfish = {
     id: "bigfish",
-    speed: 5,
+    speed: 2,
     maxheight: 406,
     finpos: 713,
   };
@@ -296,11 +320,17 @@ function myMove() {
 
 var game_start = document.getElementById('start')
 
+const gameStartButton = document.getElementById('start');
+gameStartButton.addEventListener('click', function() {
+  //gameStartButton.disabled = true;
+})
+
 function gamestart(){
   myMove();
   startTimer();
   hookRotation();
 }
+
 
 
 
@@ -373,6 +403,10 @@ document.getElementById("restart_button").addEventListener(
 document.getElementById("Exit").addEventListener(
     "click", exitGame);
 
+document.getElementById("restart_button1").addEventListener("click", restartGame);
+
+document.getElementById("Exit1").addEventListener("click", exitGame);
+
 
 function upgradeTool(tool, cost) {
 
@@ -434,3 +468,4 @@ const hook = document.getElementById("hook");
 if (hook) {
     updateHook();
 }
+

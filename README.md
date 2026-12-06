@@ -1,8 +1,103 @@
 # ohjelmisto-2-peliprojekti
 
-Yu Yu Khaing, Inka Komulainen, Phirasin Puisto, Eetu Sarviranta
+# Go Fish
 
-# Versiohistoria
+# Game idea and objective
+You are a fisherman, and all you know is that you must fish. You have your hook on the pier, and fish swim past. You swing your hook when it is aligned the way you want, and if the hook catches a fish you succeed. Each fish you catch affects your point total. Each level has a point target. If you do not earn the points in the time limit, you fail the level and must restart. If you beat level 5, you beat the game!
+
+Every level has a time limit of 30 seconds.
+
+Level 1: 100 points
+Level 2: 200 points
+Level 3: 300 points
+Level 4: 400 points
+Level 5: 500 points
+
+Any points you get during a level you get to keep for upgrades, such as faster hook speed. Player profiles are saved in the backend.
+
+There are three types of fish, of which the medium one is endangered and catching it will result in a point fine.
+
+# How sustainable development was accounted for
+The goal "life below water" was accounted for in the game. Catching the endangered fish results in a fine to discourage harmful overfishing.
+
+# Main features
+Main feature which the player has control over is the hook. The hook rotates in a 180 degree radius, and the player can choose the angle by clicking. The hook interacts with fish, which randomly choose a height, direction and species every time they appear. Points, upgrades, player information, upgrades, levels and time are tallied and stored.
+
+# Technologies used
+wip
+
+# How to run this application
+Run app.py, and open index.html. The game opens to a form, input your name and age. If you are at least 12 years old, the game will open. Press "start game" to start the game.
+
+Or go to the website https://ohjelmisto-2-peliprojekti-1.onrender.com/. The game is hosted there and will start in the same way.
+
+# Team members and division of work
+
+## Yu Yu Khaing
+
+Work includes making first versions of HTML-documents, making the pause box function, functions for point counter, upgrades
+
+## Inka Komulainen
+
+Work includes making art for game, function for hook
+
+## Phirasin Puisto
+
+Work includes backend functions, functions for login, game states
+
+## Eetu Sarviranta
+
+Work includes CSS-styling, UI design, readme, functions for fish movement
+
+# Program tree
+
+```
+ ├── static
+ │   ├── fish-code
+ │   │   ├── fish-logic.js
+ │   │   ├── test.html
+ │   │   └── testcss.css
+ │   ├── visuals
+ │   │   ├── bigfish1.png
+ │   │   ├── favicon.ico
+ │   │   ├── game_beach.png
+ │   │   ├── game_lake.png
+ │   │   ├── game-beach1.png
+ │   │   ├── game-lake1.png
+ │   │   ├── gofish_logo.png
+ │   │   ├── gofish_pic1.png
+ │   │   ├── gofish-logo1.png
+ │   │   ├── intropage2.png
+ │   │   ├── mediumfish1.png
+ │   │   ├── smallfish1.png
+ │   │   ├── tool_1.png
+ │   │   ├── tool_2.png
+ │   │   └── tool_3.png
+ │   ├── gofish_page2.html
+ │   ├── gofish_page3.html
+ │   ├── gofish_page4.html
+ │   ├── gofish_page5.html
+ │   ├── index.html
+ │   ├── inka-test.js
+ │   ├── inkatest.html
+ │   ├── paaohjelma.js
+ │   ├── style.css
+ │   └── userinfo.json
+ ├── app.py
+ ├── README.md
+ └── requirements.txt
+```
+
+# Version history
+## 03.12.2026 
+
+Added today in paaohjelma.js (YU YU KHAING)
+- points adding function
+- different tools speed changing
+- saving points for going through different pages
+- Upgrade tools function and reducing points after buying tools 
+- updateHook appearances function(different color) for item1,2,3.
+- target point to 100 and if point reach alert you win! 
 
 ## 01.12.2026 
 
@@ -12,7 +107,7 @@ Peli laitettu nettiin. Linkki: https://ohjelmisto-2-peliprojekti-1.onrender.com/
 
 Kalat liikkuvat start funktiosta. Pystyvät liikkumaan vasemmalle ja oikealle. (Eetu Sarviranta)
 
-Added pause box javascript whcih refer to pasue.html with pop up box style (overlay) on the main game screen. In the pox box includes these functions-resume button, restart button and exit button which will end the game and lead to the log in page(index.html). YU YU KHAING
+Added pause box functions in js and html in page2.html which refers to pop up box style (overlay) on the main game screen. In the pause box includes these functions-resume button, restart button and exit button which will end the game and lead to the log in page(index.html). (YU YU KHAING)
 
 ## 26.11.2026
 
@@ -44,7 +139,7 @@ Ajastin siirretty pääohjelma-tiedostoon. Aloitin koukun mekaniikkaa, jonka koo
 Kokeilin ajastimen tekemistä pelille. Tällä hetkellä erillisinä tiedostoina (timer-test.js ja timertest.html), kun testasin sen toimivuutta. (Siirrä tarvittaessa :D) Bigfish ja smallfish grafiikat lisätty. Bigfish väritystä tulee korjata yhteensopivaksi smallfishin kanssa, mutta valmis väliaikaiseen käyttöön. --Inka
 
 
-First page of HTML and background picture are added. The first page includes welcoming text and a short description and inputs of user name and age and start button. The first page prioritise the logo and picture view and clear version for user to register. Our fishing game is inspired by the Finnish style mökki fishing, so the background picture was created Finnish vibe.  (YU YU KHAING)
+First page of HTML and example background picture are added. The first page includes welcoming text and a short description and inputs of user name and age and start button. The first page prioritise the logo and picture view and clear version for user to register.(YU YU KHAING)
 
 
 Ensimmäinen versio sivun CSS:stä tehty. Indexin takagrafiikka sekä pelin logo lisätty sivun tiedostoihin. (Eetu Sarviranta)
