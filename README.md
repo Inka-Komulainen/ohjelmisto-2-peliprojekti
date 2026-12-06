@@ -89,6 +89,13 @@ Work includes CSS-styling, UI design, readme, functions for fish movement
 # Version history
 ## 06.12.2026 
 
+Kalapäivitys
+- kalat tulevat sekunnin välein itsestään kun myMove funktio kutsuttu
+- menevät piiloon päästessään loppuun
+- korjattu bugi jossa peli pyrkii poistamaan olemattomia kaloja
+- napatessa kalan kala muuttaa muotoa esittämään saatuja pisteitä, ja lisää pisteet tulokseen
+- muita korjauksia
+
 Added today in paaohjelma.js (YU YU KHAING)
 - levels upgrading functions
 - addpoints changes

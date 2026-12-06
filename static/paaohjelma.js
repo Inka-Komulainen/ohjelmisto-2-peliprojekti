@@ -14,27 +14,35 @@ let time = 30; // set time here
 function checkOverlap(hook) {
   const hookBorder = hook.getBoundingClientRect();
   let fishBorder = null;
-  let fishArray = document.getElementsByClassName('fish'); 
+  let fishArray = document.getElementsByClassName("fish");
   if (fishArray == null) {
-    return
+    return;
   } else {
     for (let fish of fishArray) {
-      fishBorder = fish.getBoundingClientRect(); 
-      let isTouching = !(hookBorder.top > fishBorder.bottom ||
-    hookBorder.right < fishBorder.left ||
-    hookBorder.bottom < fishBorder.top ||
-    hookBorder.left > fishBorder.right
-    )
-    if (isTouching == true) { 
-      let id = fish.id;
-      if (id === "smallfish") {
-        return 1;
-      } else if (id === "mediumfish") {
-        return 2;
-      } else if (id === "bigfish") {
-        return 3;
+      fishBorder = fish.getBoundingClientRect();
+      let isTouching = !(
+        hookBorder.top > fishBorder.bottom ||
+        hookBorder.right < fishBorder.left ||
+        hookBorder.bottom < fishBorder.top ||
+        hookBorder.left > fishBorder.right
+      );
+      if (isTouching == true) {
+        let id = fish.id; //get name of fish, then depending on name change visual to reflect gained points
+        if (id === "smallfish") {
+          fish.style.backgroundImage = 'url("visuals/gain20p.png")';
+          fish.style.transform = "scaleX(1)"; //if picture were flipped due to swimming direction, flip to correct direction
+          return 1;
+        } else if (id === "mediumfish") {
+          fish.style.backgroundImage = 'url("visuals/lose20p.png")';
+          fish.style.transform = "scaleX(1)";
+          return 2;
+        } else if (id === "bigfish") {
+          fish.style.backgroundImage = 'url("visuals/gain50p.png")';
+          fish.style.transform = "scaleX(1)";
+          return 3;
+        }
       }
-    }}
+    }
     return false;
   }
 }
@@ -48,8 +56,7 @@ function hookCatch() {
   let touchBorder = false;
 
   const reel = setInterval(function () {
-    if (isPaused) 
-      return;
+    if (isPaused) return;
     hook.style.height = reelLength + "px";
 
     if (reelLength < 4) {
@@ -63,121 +70,114 @@ function hookCatch() {
     }
     // Set return speed depending on selected tool
     if (selectedTool === "item1") {
-          returningSpeed = 2;
-    }else if (selectedTool === "item2") {
-          returningSpeed = 3;
-    }else if (selectedTool === "item3") {
-          returningSpeed = 3.9;
+      returningSpeed = 2;
+    } else if (selectedTool === "item2") {
+      returningSpeed = 3;
+    } else if (selectedTool === "item3") {
+      returningSpeed = 3.9;
+    } else {
+      returningSpeed = 1;
     }
-    else {
-          returningSpeed = 1;
-      }
 
     if (reelLength == 550) {
-          // insert here at which point reel returns
-          touchBorder = true;
-        }
-        //Move the reel
+      // insert here at which point reel returns
+      touchBorder = true;
+    }
+    //Move the reel
     if (touchBorder === false) {
-        if (selectedTool == "item1") {
-            reelLength += 2;
-        }else if (selectedTool == "item2") {
-            reelLength += 3;
-        }  
-        else if (selectedTool == "item3") {
-            reelLength += 3.9;
-        } 
-        else {
-            reelLength += 1;
-        }
-    }   
-    else {
-        reelLength -= returningSpeed;
-    }      
-    
-    if (touchBorder == false) {
-      isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
-    
-      if (isOverlap !== false && isOverlap !== null){
-        if (isOverlap == 1) {
-          alert("+20points"); 
-          add_points(20);
-        } else if (isOverlap == 2) {
-          alert("-20points");
-          add_points(-20);
-        } else if (isOverlap == 3) {
-          alert("+50points");
-          add_points(50);
-        }
-         // Start returning immediately
-            touchBorder = true;
+      if (selectedTool == "item1") {
+        reelLength += 2;
+      } else if (selectedTool == "item2") {
+        reelLength += 3;
+      } else if (selectedTool == "item3") {
+        reelLength += 3.9;
+      } else {
+        reelLength += 1;
       }
+    } else {
+      reelLength -= returningSpeed;
     }
 
-}, 1);
+    if (touchBorder == false) {
+      isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
+
+      if (isOverlap !== false && isOverlap !== null) {
+        if (isOverlap == 1) {
+          add_points(20);
+        } else if (isOverlap == 2) {
+          add_points(-20);
+        } else if (isOverlap == 3) {
+          add_points(50);
+        }
+        // Start returning immediately
+        touchBorder = true;
+      }
+    }
+  }, 1);
 }
 
 function add_points(number) {
-    points += number;
-    //To show the remaining points while going through different html pages
-    localStorage.setItem("points", points);
-    document.getElementById("score").innerHTML = points;
-   
-    if (points >= targetpoints) {
-       levelUp();
-       if (level < 4) {
-          alert(
-            "🎯 Target Hit! 🎯\n" +
-            "🚀 Level Up! You have now reached Level " + level + "!\n" +
-            "🏆 You earned " + points + " points!\n" +
-            "🪝 Go to update your fish hook in tools! "
-          );
-    } 
-}
+  points += number;
+  //To show the remaining points while going through different html pages
+  localStorage.setItem("points", points);
+  document.getElementById("score").innerHTML = points;
+
+  if (points >= targetpoints) {
+    levelUp();
+    if (level < 4) {
+      alert(
+        "🎯 Target Hit! 🎯\n" +
+          "🚀 Level Up! You have now reached Level " +
+          level +
+          "!\n" +
+          "🏆 You earned " +
+          points +
+          " points!\n" +
+          "🪝 Go to update your fish hook in tools! ",
+      );
+    }
+  }
 }
 
 function levelUp() {
-    level += 1;
-    targetpoints += 100;
-    if (level == 4) {
-      //alert("You win! You have completed all levels!");
-      isPaused = true;
-      document.getElementById("endgame").style.display = "flex";
-      localStorage.removeItem("level");
-      localStorage.removeItem("targetpoints");
-      localStorage.removeItem("points");
-      return;
-    }
-    localStorage.setItem("level", level);
-    localStorage.setItem("targetpoints", targetpoints);
-    localStorage.setItem("points", points);
-    restartLevel();
-    
+  level += 1;
+  targetpoints += 100;
+  if (level == 4) {
+    //alert("You win! You have completed all levels!");
+    isPaused = true;
+    document.getElementById("endgame").style.display = "flex";
+    localStorage.removeItem("level");
+    localStorage.removeItem("targetpoints");
+    localStorage.removeItem("points");
+    return;
+  }
+  localStorage.setItem("level", level);
+  localStorage.setItem("targetpoints", targetpoints);
+  localStorage.setItem("points", points);
+  restartLevel();
 }
 
 function restartLevel() {
-    // Stop the timer
-    if (timer !== null) {
-        clearInterval(timer);
-        timer = null;
-    }
-    // Reset game status
-    isPaused = false;
-    isCatching = false;
-    isOverlap = null;
-    // Reset time
-    time = 30;
-    window.location.href = "gofish_page2.html";
+  // Stop the timer
+  if (timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  }
+  // Reset game status
+  isPaused = false;
+  isCatching = false;
+  isOverlap = null;
+  // Reset time
+  time = 30;
+  window.location.href = "gofish_page2.html";
 }
-
 
 function hookRotation() {
   let degree = 0;
   let timesLeft = 0;
   let timesRight = 0;
-  var rotator = setInterval(function () { 
-    if (isPaused || time === 0) 
-        return;
+  var rotator = setInterval(function () {
+    if (isPaused || time === 0) return;
     let hook = document.getElementById("hook");
     hook.style.transform = `rotate(${degree}deg)`;
 
@@ -211,26 +211,24 @@ function hookRotation() {
 // hook code ends here
 
 function startTimer() {
-  if (timer !== null){
+  if (timer !== null) {
     clearInterval(timer); // Clear any existing timer before starting a new one
   }
   time = 30; // Reset time to 30 seconds
   timer = setInterval(function () {
-    if (isPaused)
-        return;
+    if (isPaused) return;
     let timerDisplay = document.getElementById("timer"); //make sure the id matches in final html
     timerDisplay.innerHTML = time + "s";
     time -= 1;
     if (time < 0) {
       // time over
       clearInterval(timer);
-      timerDisplay.innerHTML = "time over!"; 
-        alert("Game Over😞 — Play Again!");
-        restartLevel();
+      timerDisplay.innerHTML = "time over!";
+      alert("Game Over😞 — Play Again!");
+      restartLevel();
     }
   }, 1000);
 }
-
 
 function getRandomInt(min, max) {
   const minCeiled = Math.ceil(min);
@@ -263,6 +261,10 @@ function myMove() {
 
   const fishlist = [smallfish, mediumfish, bigfish]; //every fish listed for random selection
   fishCall = setInterval(function () {
+    if (time <= 0 || isPaused) {
+      return; //if out of time or paused stop the production of fish temporarily
+    }
+
     const fishselect = fishlist[getRandomInt(0, 3)];
 
     var elem = document.createElement("div");
@@ -290,7 +292,7 @@ function myMove() {
       if (isPaused || time === 0) return;
       if (pos == `${fishselect.finpos}`) {
         //if fish position close enough to edge, get rid of element
-        elem.style.display = 'none';
+        elem.style.display = "none";
       } else {
         pos++;
         elem.style.left = pos + "px";
@@ -300,7 +302,7 @@ function myMove() {
       // for pause and resume fish movements
       if (isPaused || time === 0) return;
       if (pos == 0) {
-        elem.style.display = 'none';
+        elem.style.display = "none";
       } else {
         pos--;
         elem.style.left = pos + "px";
@@ -309,161 +311,143 @@ function myMove() {
   }, 1000);
 }
 
-    function login(){
-    var agecheck = Number(document.getElementById("age").value);
-    if (agecheck >= 12) {
-    window.location.href="gofish_page2.html"
-    }
+function login() {
+  var agecheck = Number(document.getElementById("age").value);
+  if (agecheck >= 12) {
+    window.location.href = "gofish_page2.html";
+  }
 }
 
-var game_start = document.getElementById('start')
+var game_start = document.getElementById("start");
 
-const gameStartButton = document.getElementById('start');
-gameStartButton.addEventListener('click', function() {
+const gameStartButton = document.getElementById("start");
+gameStartButton.addEventListener("click", function () {
   //gameStartButton.disabled = true;
-})
+});
 
-function gamestart(){
+function gamestart() {
   myMove();
   startTimer();
   hookRotation();
 }
 
-
-
-
 // Pause box functions
 
 function pauseGame() {
-    if (isPaused) 
-        return;
-    isPaused = true;
-    // Show pause menu
-    pauseon();
-  
+  if (isPaused) return;
+  isPaused = true;
+  // Show pause menu
+  pauseon();
 }
 
 function resumeGame() {
-  
-   if (!isPaused) 
-        return;
-    // Change pause status
-    isPaused = false;
-  
-    // Hide pause menu
-    pauseoff();
-    
-    //gamestart();
+  if (!isPaused) return;
+  // Change pause status
+  isPaused = false;
+
+  // Hide pause menu
+  pauseoff();
+
+  //gamestart();
 }
 
 function restartGame() {
-  
-    // Reset game status
-    isPaused = false;
-    // Hide pause menu
-    pauseoff();
-    // Remove previous saved game
-    localStorage.removeItem("points"); 
-    localStorage.removeItem("targetpoints"); 
-    localStorage.removeItem("level");
-    localStorage.removeItem("selectedTool");
-    //localStorage.removeItem("timer");   
-    //Reset to new game
-    window.location.href = "gofish_page2.html";
-  
+  // Reset game status
+  isPaused = false;
+  // Hide pause menu
+  pauseoff();
+  // Remove previous saved game
+  localStorage.removeItem("points");
+  localStorage.removeItem("targetpoints");
+  localStorage.removeItem("level");
+  localStorage.removeItem("selectedTool");
+  //localStorage.removeItem("timer");
+  //Reset to new game
+  window.location.href = "gofish_page2.html";
 }
 
 function exitGame() {
-    let answer = confirm(
-        "Are you sure you want to exit the game?"
-    );
-    if (answer) {
-       
-        isPaused = true;
-        // Return to login page
-        window.location.href = "index.html";
-    }
+  let answer = confirm("Are you sure you want to exit the game?");
+  if (answer) {
+    isPaused = true;
+    // Return to login page
+    window.location.href = "index.html";
+  }
 }
 
-function pauseon(){
+function pauseon() {
   // Show pause menu
-    document.getElementById("pause").style.display = "flex";
+  document.getElementById("pause").style.display = "flex";
 }
-function pauseoff(){
+function pauseoff() {
   // Hide pause menu
-    document.getElementById("pause").style.display = "none";
+  document.getElementById("pause").style.display = "none";
 }
 
-document.getElementById("resume_button").addEventListener(
-    "click", resumeGame);
-document.getElementById("restart_button").addEventListener(
-    "click", restartGame);
-document.getElementById("Exit").addEventListener(
-    "click", exitGame);
+document.getElementById("resume_button").addEventListener("click", resumeGame);
+document
+  .getElementById("restart_button")
+  .addEventListener("click", restartGame);
+document.getElementById("Exit").addEventListener("click", exitGame);
 
-document.getElementById("restart_button1").addEventListener("click", restartGame);
+document
+  .getElementById("restart_button1")
+  .addEventListener("click", restartGame);
 
 document.getElementById("Exit1").addEventListener("click", exitGame);
 
-
 function upgradeTool(tool, cost) {
+  if (points < cost) {
+    alert("You don't have enough points!");
+    return;
+  }
+  points -= cost;
+  selectedTool = tool;
 
-    if (points < cost) {
-        alert("You don't have enough points!");
-        return;
-    }
-    points -= cost;
-    selectedTool = tool;
+  //To show the remaining points while going through different html pages
+  localStorage.setItem("points", points);
+  localStorage.setItem("selectedTool", selectedTool);
+  // Update score if it exists
+  const scoreDisplay = document.getElementById("score");
 
-    //To show the remaining points while going through different html pages
-    localStorage.setItem("points", points);
-    localStorage.setItem("selectedTool", selectedTool);
-    // Update score if it exists
-    const scoreDisplay = document.getElementById("score");
-
-    if (scoreDisplay) {
-        scoreDisplay.innerHTML = points;
-    }
-    alert("Tool is now upgraded!");
-    updateHook();
-    
+  if (scoreDisplay) {
+    scoreDisplay.innerHTML = points;
+  }
+  alert("Tool is now upgraded!");
+  updateHook();
 }
 
 // Update hook appearance
 function updateHook() {
-    const hook = document.getElementById("hook");
+  const hook = document.getElementById("hook");
 
-    if (selectedTool === "item1") {
-        hook.style.borderTopColor = "green";
-
-    } else if (selectedTool === "item2") {
-        hook.style.borderTopColor = "blue";
-
-    } else if (selectedTool === "item3") {
-        hook.style.borderTopColor = "red";
-    }
+  if (selectedTool === "item1") {
+    hook.style.borderTopColor = "green";
+  } else if (selectedTool === "item2") {
+    hook.style.borderTopColor = "blue";
+  } else if (selectedTool === "item3") {
+    hook.style.borderTopColor = "red";
+  }
 }
-
 
 const targetDisplay = document.getElementById("target");
 
 if (targetDisplay) {
-    targetDisplay.innerHTML = targetpoints;
+  targetDisplay.innerHTML = targetpoints;
 }
 const levelDisplay = document.getElementById("level");
 
 if (levelDisplay) {
-    levelDisplay.innerHTML = level;
+  levelDisplay.innerHTML = level;
 }
 const scoreDisplay = document.getElementById("score");
 
 if (scoreDisplay) {
-    scoreDisplay.innerHTML = points;
+  scoreDisplay.innerHTML = points;
 }
 
 const hook = document.getElementById("hook");
 
 if (hook) {
-    updateHook();
+  updateHook();
 }
-
