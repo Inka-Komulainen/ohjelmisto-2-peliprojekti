@@ -3,15 +3,13 @@
 # Go Fish
 
 # Game idea and objective
-You are a fisherman, and all you know is that you must fish. You have your hook on the pier, and fish swim past. You swing your hook when it is aligned the way you want, and if the hook catches a fish you succeed. Each fish you catch affects your point total. Each level has a point target. If you do not earn the points in the time limit, you fail the level and must restart. If you beat level 5, you beat the game!
+You are a fisherman, and all you know is that you must fish. You have your hook on the pier, and fish swim past. You swing your hook when it is aligned the way you want, and if the hook catches a fish you succeed. Each fish you catch affects your point total. Each level has a point target. If you do not earn the points in the time limit, you fail the level and must restart the current level. If you hit the target point in each level, you earned the target points and level up. If you beat level 3, you win the game!
 
 Every level has a time limit of 30 seconds.
 
 Level 1: 100 points
 Level 2: 200 points
 Level 3: 300 points
-Level 4: 400 points
-Level 5: 500 points
 
 Any points you get during a level you get to keep for upgrades, such as faster hook speed. Player profiles are saved in the backend.
 
@@ -35,7 +33,7 @@ Or go to the website https://ohjelmisto-2-peliprojekti-1.onrender.com/. The game
 
 ## Yu Yu Khaing
 
-Work includes making first versions of HTML-documents, making the pause box function, functions for point counter, upgrades
+Work includes making HTML-documents, making the pop up pause box functions(pause,resume,restart,exit), functions for points counter, tools upgrading, levels upgrading, gameover and restart current-level functions. 
 
 ## Inka Komulainen
 
