@@ -69,6 +69,7 @@ function hookCatch() {
       clearInterval(reel);
       if (selectedTool == "item2") {
         hook.classList.remove("net");
+        hook.style.opacity = "100%";
       } else {
         hook.classList.remove("reel"); //check that style matches
       }
@@ -91,6 +92,12 @@ function hookCatch() {
     if (reelLength >= 550) {
           // insert here at which point reel returns
           touchBorder = true;
+          if (selectedTool == "item2") {
+            hook.style.opacity = "100%";
+            let opacityTimeout = setTimeout(function(){
+              hook.style.opacity = "50%";
+            },100)
+          }
         }
         //Move the reel
     if (touchBorder === false) {

@@ -131,11 +131,13 @@ nav a {
   border-right: 25px solid transparent;
   border-top: 50px solid #3e3e3e;
   transform: rotate(0deg);
+  opacity: 100%;
 }
 
 .reel {
 position:absolute; 
 top: 50%;
+margin-left: 25px;
 width: 4px;
 height: 4px;
 transform-origin: top center;
@@ -153,7 +155,7 @@ height: 4px;
 transform-origin: top center;
 border-radius: 4px;
 transform: rotate(0deg); 
-background-color: #3e3e3e;
+background-color: blue;
 opacity: 50%;
 z-index: 2;
 }
