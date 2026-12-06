@@ -37,7 +37,7 @@ Work includes making HTML-documents, making the pop up pause box functions(pause
 
 ## Inka Komulainen
 
-Work includes making art for game, function for hook
+Work includes making art for the game, functions for hook (hookRotation(), hookCatch()), function detecting when hook and fish overlap aka the catching of the fish (isOverlap()), initial function for the timer.
 
 ## Phirasin Puisto
 
@@ -76,8 +76,6 @@ Work includes CSS-styling, UI design, readme, functions for fish movement
  │   ├── gofish_page4.html
  │   ├── gofish_page5.html
  │   ├── index.html
- │   ├── inka-test.js
- │   ├── inkatest.html
  │   ├── paaohjelma.js
  │   ├── style.css
  │   └── userinfo.json
