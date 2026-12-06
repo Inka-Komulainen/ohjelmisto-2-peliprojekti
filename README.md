@@ -87,6 +87,14 @@ Work includes CSS-styling, UI design, readme, functions for fish movement
 ```
 
 # Version history
+## 06.12.2026 
+
+Added today in paaohjelma.js (YU YU KHAING)
+- levels upgrading functions
+- addpoints changes
+- gameover and restart current-level functions
+- modify the endbox after level3
+
 ## 03.12.2026 
 
 Added today in paaohjelma.js (YU YU KHAING)
