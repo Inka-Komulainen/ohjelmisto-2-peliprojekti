@@ -30,18 +30,26 @@
     <section>
       <div id="pier">
         <div class="midbox">
+          <div class="buttonbox">
         <button type="button" id="pause_button" onclick="pauseGame()">PAUSE</button>
-        <p class="mboxltext">TargetPoints: <strong id="target">100</strong></p>
-        <p>Balance: <strong id="balance">0</strong></p>
+        <p>Level: <strong id="level">1</strong></p>  
+      </div>
+        
+        <p class="mboxltext">Balance: <strong id="balance">0</strong></p>
         <p class="mboxltext">Points: <strong id="score">0</strong></p>
         </div>
         <div id="hookcontainer">
         <div id="hook" class="triangle-down"></div>
         </div>
         <div class="midbox">
-        <p class="mboxrtext">Level: <strong id="level">1</strong></p>        
-        <p class="mboxrtext">Timer: <strong id="timer">30</strong></p> 
+          <p class="mboxrtext">TgtPoints:<br> <strong id="target">100</strong></p>
+              <p>Timer: <strong id="timer">30</strong></p> 
+        
+        <div class="buttonbox">
         <button id="start" onclick="gamestart()">Start game</button>
+        <p></p> 
+        
+      </div>
         </div>
       </div>
     </section>
