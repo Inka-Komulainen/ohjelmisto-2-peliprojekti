@@ -331,7 +331,7 @@ var game_start = document.getElementById("start");
 
 const gameStartButton = document.getElementById("start");
 gameStartButton.addEventListener("click", function () {
-  //gameStartButton.disabled = true;
+  gameStartButton.disabled = true;
 });
 
 function gamestart() {
@@ -466,14 +466,20 @@ if (hook) {
   updateHook();
 }
 
-// getting userdata for saving (this is for the website)
+async function getData(){
+  const url = 'http://127.0.0.1:5500/static/userinfo.json';
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error('response status: ${response.status}');
+    }
+    const result = await response.json();
+    result.userupgrades;
+    result.userpoints = points;
+    console.log(result);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
 
-fetch("https://ohjelmisto-2-peliprojekti-1.onrender.com/userinfo.json")
-  .then((response) => response.json())
-  .then((data) => console.log(data));
-
-// this is for live testing
-
-fetch("http://127.0.0.1:5500/static/userinfo.json")
-  .then((response) => response.json())
-  .then((data) => console.group(data));
+getData()
