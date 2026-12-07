@@ -83,7 +83,7 @@ function hookCatch() {
       returningSpeed = 1;
     }
 
-    if (reelLength == 550) {
+    if (reelLength >= 550) {
       // insert here at which point reel returns
       touchBorder = true;
     }
