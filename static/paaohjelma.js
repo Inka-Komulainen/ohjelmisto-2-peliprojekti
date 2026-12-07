@@ -456,13 +456,28 @@ if (hook) {
 }
 
 // getting userdata for saving (this is for the website)
-
-fetch ('https://ohjelmisto-2-peliprojekti-1.onrender.com/userinfo.json') 
-.then(response => response.json())
-.then(data => console.log(data))
+//fetch ('https://ohjelmisto-2-peliprojekti-1.onrender.com/userinfo.json') 
+//.then(response => response.json())
+//.then(data => console.log(data))
 
 // this is for live testing
+//fetch('http://127.0.0.1:5500/static/userinfo.json')
+//.then(response => response.json())
+//.then(data => console.group(data))
 
-fetch('http://127.0.0.1:5500/static/userinfo.json')
-.then(response => response.json())
-.then(data => console.group(data))
+async function getData(){
+  const url = 'http://127.0.0.1:5500/static/userinfo.json';
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error('response status: ${response.status}');
+    }
+    const result = await response.json();
+    result.userpoints = points;
+    console.log(result);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
+getData()
