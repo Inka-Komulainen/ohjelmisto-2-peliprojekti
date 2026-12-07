@@ -33,7 +33,7 @@ Or go to the website https://ohjelmisto-2-peliprojekti-1.onrender.com/. The game
 
 ## Yu Yu Khaing
 
-Work includes making HTML-documents, making the pop up pause box functions(pause,resume,restart,exit), functions for points counter, tools upgrading, levels upgrading, gameover and restart current-level functions. 
+Work includes making HTML-documents, making the pop up pause box functions(pause,resume,restart,exit), functions for points counter, tools upgrading, levels upgrading, Balance counter, gameover and restart current-level functions. 
 
 ## Inka Komulainen
 
@@ -80,6 +80,11 @@ Work includes CSS-styling, UI design, readme, functions for fish movement
 ```
 
 # Versiohistoria
+## 07.12.2026 
+Added today in paaohjelma.js (YU YU KHAING)
+- Balance and points separated
+- Added new in html page2_ balance 
+
 ## 06.12.2026 
 
 Kalapäivitys (Eetu Sarviranta)
