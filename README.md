@@ -2,24 +2,24 @@
 
 # Go Fish
 
-# Game idea and objective
-You are a fisherman, and all you know is that you must fish. You have your hook on the pier, and fish swim past. You swing your hook when it is aligned the way you want, and if the hook catches a fish you succeed. Each fish you catch affects your point total. Each level has a point target. If you do not earn the points in the time limit, you fail the level and must restart the current level. If you hit the target point in each level, you earned the target points and level up. If you beat level 3, you win the game!
+# Pelin idea
+Olet kalastaja. Et tiedä missä olet, miksi olet täällä tai mitään muuta. Kaikki mitä tiedät on että sinun täytyy kalastaa. Koukkusi on laiturilla, ja kalat uivat ohi. Heität koukkusi sen ollessa haluamassasi kulmassa. Onnistut ja saat pisteitä jos koukku osuu kalaan. Varo kuitenkin saimaannierien kalastusta… tai saat sakot! Jos saat aikarajassa tason vaaditun pistemäärän, onnistut ja pääset seuraavalle tasolle. Muutoin joudut aloittamaan tason alusta! Voitat pelin jos läpäiset kolme tasoa!
 
-Every level has a time limit of 30 seconds.
+Jokaisen tason aikaraja on 30 sekuntia.
 
-Level 1: 100 points
-Level 2: 200 points
-Level 3: 300 points
+Taso 1: 100 pistettä
+Taso 2: 200 pistettä
+Taso 3: 300 pistettä
 
-Any points you get during a level you get to keep for upgrades, such as faster hook speed. Player profiles are saved in the backend.
+Voit päivittää tasojen välillä saamillasi pisteillä koukkuasi.
 
-There are three types of fish, of which the medium one is endangered and catching it will result in a point fine.
+Peliprofiilit tallennetaan taustapalveluun.
 
-# How sustainable development was accounted for
-The goal "life below water" was accounted for in the game. Catching the endangered fish results in a fine to discourage harmful overfishing.
+# Kuinka kestävä kehitys huomioidaan
+Tavoite "vedenalainen elämä" huomioidaan pelissä. Uhanalaisen saimaannieriän kalastaminen johtaa sakkoon estääkseen vahingoittavaa ylikalastusta.
 
-# Main features
-Main feature which the player has control over is the hook. The hook rotates in a 180 degree radius, and the player can choose the angle by clicking. The hook interacts with fish, which randomly choose a height, direction and species every time they appear. Points, upgrades, player information, upgrades, levels and time are tallied and stored.
+# Ominaisuudet
+Pelin pääominaisuus jota pelaaja pystyy ohjaamaan on koukku. Koukku pyörii itsekseen 180 asteen kulmassa, ja pelaaja pystyy heittämään koukun haluamassaan kulmassa klikkaamalla pelikenttää. Koukku vuorovaikuttaa kalojen kanssa, jotka satunnaisesti valitsevat korkeuden, uinti suunnan sekä kalalajin kolmesta vaihtoehdosta syntyessään. Kalat tulevat sekunnin välein itsestään pelikentälle. Pisteet, päivitykset, pelaajan tiedot, tasot ja aika säilytetään muuttujissa.
 
 # Technologies used
 wip
@@ -47,25 +47,20 @@ Work includes backend functions, functions for login, game states
 
 Work includes CSS-styling, UI design, readme, functions for fish movement
 
-# Program tree
+# Ohjelman rakenne
 
 ```
  ├── static
- │   ├── fish-code
- │   │   ├── fish-logic.js
- │   │   ├── test.html
- │   │   └── testcss.css
  │   ├── visuals
  │   │   ├── bigfish1.png
  │   │   ├── favicon.ico
- │   │   ├── game_beach.png
- │   │   ├── game_lake.png
+ │   │   ├── gain20p.png
+ │   │   ├── gain50p.png
  │   │   ├── game-beach1.png
  │   │   ├── game-lake1.png
- │   │   ├── gofish_logo.png
- │   │   ├── gofish_pic1.png
  │   │   ├── gofish-logo1.png
  │   │   ├── intropage2.png
+ │   │   ├── lose20p.png
  │   │   ├── mediumfish1.png
  │   │   ├── smallfish1.png
  │   │   ├── tool_1.png
@@ -84,10 +79,10 @@ Work includes CSS-styling, UI design, readme, functions for fish movement
  └── requirements.txt
 ```
 
-# Version history
+# Versiohistoria
 ## 06.12.2026 
 
-Kalapäivitys
+Kalapäivitys (Eetu Sarviranta)
 - kalat tulevat sekunnin välein itsestään kun myMove funktio kutsuttu
 - menevät piiloon päästessään loppuun
 - korjattu bugi jossa peli pyrkii poistamaan olemattomia kaloja
