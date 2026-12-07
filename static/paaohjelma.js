@@ -31,14 +31,17 @@ function checkOverlap(hook) {
         if (id === "smallfish") {
           fish.style.backgroundImage = 'url("visuals/gain20p.png")';
           fish.style.transform = "scaleX(1)"; //if picture were flipped due to swimming direction, flip to correct direction
+          fish.classList.remove("fish"); //cannot be caught anymore
           return 1;
         } else if (id === "mediumfish") {
           fish.style.backgroundImage = 'url("visuals/lose20p.png")';
           fish.style.transform = "scaleX(1)";
+          fish.classList.remove("fish");
           return 2;
         } else if (id === "bigfish") {
           fish.style.backgroundImage = 'url("visuals/gain50p.png")';
           fish.style.transform = "scaleX(1)";
+          fish.classList.remove("fish");
           return 3;
         }
       }
