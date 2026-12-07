@@ -128,7 +128,7 @@ function add_points(number) {
        if (level < 4) {
           alert(
             "🎯 Target Hit! 🎯\n" +
-            "🚀 Level Up! You have now reached Level " + level + "!\n" +
+            "🚀 Level Up! You have reached Level " + level + "!\n" +
             "🏆 You earned " + points + " points!\n" +
             "🪝 Go to update your fish hook in tools! "
           );
