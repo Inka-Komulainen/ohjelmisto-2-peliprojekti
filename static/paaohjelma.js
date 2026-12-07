@@ -473,6 +473,7 @@ async function getData(){
       throw new Error('response status: ${response.status}');
     }
     const result = await response.json();
+    result.userupgrades;
     result.userpoints = points;
     console.log(result);
   } catch (error) {
