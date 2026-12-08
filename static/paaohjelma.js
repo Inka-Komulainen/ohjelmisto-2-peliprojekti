@@ -496,9 +496,15 @@ async function getData(){
     result.userupgrades;
     result.userpoints = points;
     console.log(result);
+    return result
   } catch (error) {
     console.error(error.message);
   }
 }
 
 getData()
+
+function save_game(){
+  getData()
+  resumeGame()
+}
