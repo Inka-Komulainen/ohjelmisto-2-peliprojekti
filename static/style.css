@@ -145,6 +145,7 @@ nav a {
   border-top: 60px solid #3e3e3e;
   transform: rotate(0deg);
   opacity: 100%;
+  z-index: 4;
 }
 
 .reel {
@@ -160,17 +161,15 @@ background-color: #3e3e3e;
 z-index: 2;
 }
 
-.net {
-position:absolute; 
-top: 50%;
-width: 50px;
-height: 4px;
-transform-origin: top center;
-border-radius: 4px;
-transform: rotate(0deg); 
-background-color: blue;
-opacity: 50%;
-z-index: 2;
+.catcher {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  background-color: black;
+  border-radius: 50%;
+  height: 10px;
+  width: 10px;
+  z-index: 3;
 }
 
 #lake {
@@ -251,7 +250,7 @@ z-index: 2;
 }
 
 .fishimg img {
-  max-width: 45%;
+  max-width: 35%;
   height: auto;
 }
 

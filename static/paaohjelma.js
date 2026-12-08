@@ -11,9 +11,21 @@ let balance = Number(localStorage.getItem("balance")) || 0; // set balance here
 let targetpoints = Number(localStorage.getItem("targetpoints")) || 100; // set target points here
 let time = 30; // set time here
 
-// hook code starts here
-function checkOverlap(hook) {
+let catcher = document.getElementById("hookcatcher");
+function moveCatcher() {
   const hookBorder = hook.getBoundingClientRect();
+  catcher.style.top = hookBorder.bottom-170 + "px";
+  if (hookBorder.right > 725) {
+    catcher.style.left = hookBorder.right-228 + "px";
+  } else {
+    catcher.style.left = hookBorder.left-226 + "px";
+  }
+}
+
+
+// hook code starts here
+function checkOverlap() {
+  const hookBorder = catcher.getBoundingClientRect();
   let fishBorder = null;
   let fishArray = document.getElementsByClassName("fish");
   if (fishArray == null) {
@@ -66,6 +78,7 @@ function hookCatch() {
     if (reelLength < 4) {
       // when reel is back at starting position, it starts the rotation again
       clearInterval(reel);
+      catcher.classList.remove("catcher");
       hook.classList.remove("reel"); //check that style matches
       hook.classList.add("triangle-down");
       isCatching = false;
@@ -89,6 +102,7 @@ function hookCatch() {
     }
     //Move the reel
     if (touchBorder === false) {
+      catcher.classList.add("catcher");
       if (selectedTool == "item1") {
         reelLength += 2;
       } else if (selectedTool == "item2") {
@@ -98,12 +112,14 @@ function hookCatch() {
       } else {
         reelLength += 1;
       }
+      moveCatcher();
     } else {
       reelLength -= returningSpeed;
+      moveCatcher();
     }
 
     if (touchBorder == false) {
-      isOverlap = checkOverlap(hook); // checks if hook and fish elements are overlapping
+      isOverlap = checkOverlap(); // checks if hook and fish elements are overlapping
 
       if (isOverlap !== false && isOverlap !== null) {
         if (isOverlap == 1) {
