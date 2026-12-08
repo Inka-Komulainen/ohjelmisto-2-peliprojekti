@@ -206,7 +206,7 @@ function hookRotation() {
     } else {
       degree -= 1;
     }
-  }, 5);
+  }, 10);
 
   var gameScreen = document.getElementById("lake"); //stops the rotation when gamescreen clicked
   gameScreen.addEventListener("click", (event) => {
