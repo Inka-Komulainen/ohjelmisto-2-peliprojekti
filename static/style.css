@@ -163,9 +163,9 @@ z-index: 2;
 
 .catcher {
   position: absolute;
-  top: 50px;
-  left: 50px;
-  background-color: black;
+  top: 60px;
+  left: 490px;
+  background-color: white;
   border-radius: 50%;
   height: 10px;
   width: 10px;

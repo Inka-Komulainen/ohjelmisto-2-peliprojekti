@@ -18,7 +18,7 @@ function moveCatcher() {
   if (hookBorder.right > 725) {
     catcher.style.left = hookBorder.right-228 + "px";
   } else {
-    catcher.style.left = hookBorder.left-226 + "px";
+    catcher.style.left = hookBorder.left-222 + "px";
   }
 }
 
@@ -222,7 +222,7 @@ function hookRotation() {
     } else {
       degree -= 1;
     }
-  }, 10);
+  }, 7.5);
 
   var gameScreen = document.getElementById("lake"); //stops the rotation when gamescreen clicked
   gameScreen.addEventListener("click", (event) => {
@@ -448,10 +448,13 @@ function updateHook() {
 
   if (selectedTool === "item1") {
     hook.style.borderTopColor = "#306A23";
+    catcher.style.backgroundColor = "#306A23";
   } else if (selectedTool === "item2") {
     hook.style.borderTopColor = "#3A6ED0";
+    catcher.style.backgroundColor = "#306ED0";
   } else if (selectedTool === "item3") {
     hook.style.borderTopColor = "#F40303";
+    catcher.style.backgroundColor = "#F40303";
   }
 }
 const balanceDisplay = document.getElementById("balance");

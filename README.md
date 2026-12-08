@@ -37,7 +37,7 @@ Work includes making HTML-documents, making the pop up pause box functions(pause
 
 ## Inka Komulainen
 
-Work includes making art for the game, functions for hook (hookRotation(), hookCatch()), function detecting when hook and fish overlap aka the catching of the fish (isOverlap()), initial function for the timer.
+Work includes making art for the game, functions for hook (hookRotation(), hookCatch(), moveCatcher()), function detecting the catching of the fish (isOverlap()), initial function for the timer.
 
 ## Phirasin Puisto
 
