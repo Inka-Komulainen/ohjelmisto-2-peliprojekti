@@ -12,13 +12,13 @@ let targetpoints = Number(localStorage.getItem("targetpoints")) || 100; // set t
 let time = 30; // set time here
 
 let catcher = document.getElementById("hookcatcher");
-function moveCatcher() {
+function moveCatcher() { // moves the small circle to be at the end of the fishing rod while catching, the circle is the hit box of the fishing rod
   const hookBorder = hook.getBoundingClientRect();
   catcher.style.top = hookBorder.bottom-hookBorder.top +60+ "px";
-  if (hookBorder.right > 725) {
-    catcher.style.left = hookBorder.right-228 + "px";
+  if (hookBorder.right > window.innerWidth/2 +5) {
+    catcher.style.left = hookBorder.right - hookBorder.left + document.getElementById("lake").clientWidth/2 -5 + "px";
   } else {
-    catcher.style.left = hookBorder.left-222 + "px";
+    catcher.style.left = hookBorder.left - hookBorder.right + document.getElementById("lake").clientWidth/2+ "px";
   }
 }
 
@@ -233,7 +233,6 @@ function hookRotation() {
     isCatching = true;
   });
 }
-// hook code ends here
 
 function startTimer() {
   if (timer !== null) {
