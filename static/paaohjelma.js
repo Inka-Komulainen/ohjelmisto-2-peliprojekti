@@ -485,22 +485,33 @@ if (hook) {
   updateHook();
 }
 
+async function sendData(){
+const data = {
+  body: JSON.stringify({
+    userpoints: points,
+    userbalance: balance,
+    userupgrages: selectedTool,
+  }),
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+},
+};
 
-let data = {
-  "userpoint": points,
-  "userbalance": balance,
-  "userupgrades": selectedTool
+try {
+  const response = await fetch("/userinfo.json", data);
+  if (!response.ok) throw new Error ("virheellinen syöte!");
+    console.log(data)
+  const json = await response.json();
+  console.log("result", json);
+} catch (e) {
+  console.log("error", e);
+}
+};
+
+function save_game(){
+  sendData()
+  resumeGame()
 }
 
 
-   fetch('http://127.0.0.1:5500/app.py', {
-        method: 'post',
-        body: JSON.stringify(data)
-      }).then(function(response) {
-        return response.json();
-      }).then(function(data) {
-        console.log("Data returned from python server", data)
-      });
-
-      console.log(data);
-    
