@@ -339,6 +339,10 @@ function myMove() {
 function login() {
   var agecheck = Number(document.getElementById("age").value);
   if (agecheck >= 12) {
+  localStorage.removeItem("points");
+  localStorage.removeItem("targetpoints");
+  localStorage.removeItem("level");
+  localStorage.removeItem("selectedTool");
     window.location.href = "gofish_page2.html";
   }
 }
@@ -394,7 +398,11 @@ function restartGame() {
 function exitGame() {
   let answer = confirm("Are you sure you want to exit the game?");
   if (answer) {
-    isPaused = true;
+    isPaused = true;  
+  localStorage.removeItem("points");
+  localStorage.removeItem("targetpoints");
+  localStorage.removeItem("level");
+  localStorage.removeItem("selectedTool");
     // Return to login page
     window.location.href = "index.html";
   }
@@ -488,7 +496,7 @@ if (hook) {
 async function sendData(){
 const data = {
   body: JSON.stringify({
-    userpoints: points,
+    userlevel: level,
     userbalance: balance,
     userupgrages: selectedTool,
   }),
@@ -514,4 +522,26 @@ function save_game(){
   resumeGame()
 }
 
+function load_game(){
+  loadData()
+  resumeGame()
+}
+
+  async function loadData(){
+  const url = '/userinfo.json';
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error('response status: ${response.status}');
+    }
+    const load = await response.json();
+    localStorage.setItem("selectedTool", load.userupgrades);
+    localStorage.setItem("balance", load.userbalance);
+    localStorage.setItem("level", load.userlevel);
+    window.location.href = "gofish_page2.html"
+    console.log(load);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
 

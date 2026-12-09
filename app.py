@@ -1,3 +1,4 @@
+import json
 from flask import Flask, send_from_directory, request, jsonify
 from flask_cors import CORS
 
@@ -13,8 +14,17 @@ def serve_static(filename):
 @app.route("/userinfo.json", methods=["POST"])
 def postME():
    data = request.get_json()
-   data = jsonify(data)
+   with open("userinfo.json", "w") as file:
+       json.dump(data, file)
    return data
+
+@app.route("/userinfo.json", methods=["GET"])
+def loadME():
+    with open("userinfo.json", "r") as file:
+        data = json.load(file)
+    return data
+
+
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=3000)
