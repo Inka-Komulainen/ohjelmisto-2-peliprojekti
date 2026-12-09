@@ -493,7 +493,8 @@ async function getData(){
       throw new Error('response status: ${response.status}');
     }
     const result = await response.json();
-    result.userupgrades;
+    result.userbalance = balance;
+    result.userupgrades = selectedTool;
     result.userpoints = points;
     console.log(result);
     return result
@@ -505,6 +506,6 @@ async function getData(){
 getData()
 
 function save_game(){
-  getData()
-  resumeGame()
+  getData();
+  resumeGame();
 }
