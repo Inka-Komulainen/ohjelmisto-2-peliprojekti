@@ -41,7 +41,7 @@ Työskenteli pelin visuaalien parissa ja ohjelmoi koukun toimintaan liittyvät f
 
 ## Phirasin Puisto
 
-Work includes backend functions, functions for login, game states
+Tein alku rakenteen projektin kansiolle. Tein myös log in funktion joka tarkastaa että pelaaja on yli 12 vuotias. Sitten tein backend app.py. Tein myös Eetun avustuksella save ja load funktiot eli pelaaja voi tallentaa save napilla pisteet tason yms lähettämällä ne json tiedostoon ja sitten load napilla pelaaja lataa tiedot takaisin.
 
 ## Eetu Sarviranta
 
