@@ -1,11 +1,11 @@
 from flask import Flask, send_from_directory
 
 app = Flask(__name__)
-@app.route('/')
+@app.route('/', methods=['POST', 'GET'])
 def home():
     return send_from_directory('static', 'index.html')
 
-@app.route('/<path:filename>')
+@app.route('/<path:filename>', methods=['POST', 'GET'])
 def serve_static(filename):
     return send_from_directory('static', filename)
 

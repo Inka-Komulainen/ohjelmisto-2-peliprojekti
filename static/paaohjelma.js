@@ -485,27 +485,22 @@ if (hook) {
   updateHook();
 }
 
-async function getData(){
-  const url = 'http://127.0.0.1:5500/static/userinfo.json';
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error('response status: ${response.status}');
-    }
-    const result = await response.json();
-    result.userbalance = balance;
-    result.userupgrades = selectedTool;
-    result.userpoints = points;
-    console.log(result);
-    return result
-  } catch (error) {
-    console.error(error.message);
-  }
+
+let data = {
+  "userpoint": points,
+  "userbalance": balance,
+  "userupgrades": selectedTool
 }
 
-getData()
 
-function save_game(){
-  getData();
-  resumeGame();
-}
+   fetch('http://127.0.0.1:5500/app.py', {
+        method: 'post',
+        body: JSON.stringify(data)
+      }).then(function(response) {
+        return response.json();
+      }).then(function(data) {
+        console.log("Data returned from python server", data)
+      });
+
+      console.log(data);
+    
