@@ -385,6 +385,7 @@ function restartGame() {
   // Hide pause menu
   pauseoff();
   // Remove previous saved game
+  localStorage.removeItem("balance")
   localStorage.removeItem("points");
   localStorage.removeItem("targetpoints");
   localStorage.removeItem("level");
@@ -402,6 +403,7 @@ function exitGame() {
   localStorage.removeItem("targetpoints");
   localStorage.removeItem("level");
   localStorage.removeItem("selectedTool");
+  localStorage.removeItem("balance");
     // Return to login page
     window.location.href = "index.html";
   }
@@ -498,6 +500,7 @@ const data = {
     userlevel: level,
     userbalance: balance,
     userupgrages: selectedTool,
+    usertarget: targetpoints
   }),
   method: "POST",
   headers: {
@@ -534,9 +537,10 @@ function load_game(){
       throw new Error('response status: ${response.status}');
     }
     const load = await response.json();
-    localStorage.setItem("selectedTool", load.userupgrades);
+    localStorage.setItem("selectedTool", load.userupgrages);
     localStorage.setItem("balance", load.userbalance);
     localStorage.setItem("level", load.userlevel);
+    localStorage.setItem("targetpoints", load.usertarget);
     window.location.href = "gofish_page2.html"
     console.log(load);
   } catch (error) {
