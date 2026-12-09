@@ -21,19 +21,21 @@ Tavoite "vedenalainen elämä" huomioidaan pelissä. Uhanalaisen saimaannieriän
 # Ominaisuudet
 Pelin pääominaisuus jota pelaaja pystyy ohjaamaan on koukku. Koukku pyörii itsekseen 180 asteen kulmassa, ja pelaaja pystyy heittämään koukun haluamassaan kulmassa klikkaamalla pelikenttää. Koukku vuorovaikuttaa kalojen kanssa, jotka satunnaisesti valitsevat korkeuden, uinti suunnan sekä kalalajin kolmesta vaihtoehdosta syntyessään. Kalat tulevat sekunnin välein itsestään pelikentälle. Pisteet, päivitykset, pelaajan tiedot, tasot ja aika säilytetään muuttujissa.
 
-# Technologies used
-wip
+# Käytetyt teknologiat
+Projektissa on käytetty kieliä HTML, CSS, JavaScript ja Python. JavaScriptissä on käytetty lukuisia teknologioita, kuten oliot, setInterval, localstorage, asynkroniset funktiot, Flask, json.
 
-# How to run this application
-Run app.py, and open index.html. The game opens to a form, input your name and age. If you are at least 12 years old, the game will open. Press "start game" to start the game.
+# Sovelluksen käyttäminen
+Käynnistä app.py ja avaa index.html. Peli avaa lomakkeen, syötä nimesi ja ikäsi. Jos olet vähintään 12-vuotias, peli avautuu.
 
-Or go to the website https://ohjelmisto-2-peliprojekti-1.onrender.com/. The game is hosted there and will start in the same way.
+Vaihtoehtoisesti mene sivustolle https://ohjelmisto-2-peliprojekti-1.onrender.com/. Peli aukeaa samalla tavalla. 
 
-# Team members and division of work
+Pelin ohjeet ovat about sivulla. Jos tahdot tallentaa pelin, nappi löytyy pause menusta. Jos tahdot ladata viimeisimmän tallennetun pelin, klikkaa load.
+
+# Ryhmän jäsenet ja työn jako
 
 ## Yu Yu Khaing
 
-Work includes making HTML-documents, making the pop up pause box functions(pause,resume,restart,exit), functions for points counter, tools upgrading, levels upgrading, Balance counter, gameover and restart current-level functions. 
+Työ sisältää HTML-dokumentit, pause laatikon funktiot, funktiot pistelaskurille, päivityksille, tasoille, pisteille, pelin lopun sekä tasojen uudelleen aloittamiselle.
 
 ## Inka Komulainen
 
@@ -45,7 +47,7 @@ Tein alku rakenteen projektin kansiolle. Tein myös log in funktion joka tarkast
 
 ## Eetu Sarviranta
 
-Work includes CSS-styling, UI design, readme, functions for fish movement
+Työ sisältää CSS-työstön, UI-suunnittelun, readme:n, funktiot kalalogiikkaan, yleinen tuki ja osallistuminen muun muassa bugien työstöön, taiteeseen ja backendiin
 
 # Ohjelman rakenne
 
@@ -72,11 +74,11 @@ Work includes CSS-styling, UI design, readme, functions for fish movement
  │   ├── gofish_page5.html
  │   ├── index.html
  │   ├── paaohjelma.js
- │   ├── style.css
- │   └── userinfo.json
+ │   └── style.css
  ├── app.py
  ├── README.md
- └── requirements.txt
+ ├── requirements.txt
+ └── userinfo.json
 ```
 
 # Versiohistoria
