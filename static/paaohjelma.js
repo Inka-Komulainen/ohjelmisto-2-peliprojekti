@@ -14,7 +14,7 @@ let time = 30; // set time here
 let catcher = document.getElementById("hookcatcher");
 function moveCatcher() {
   const hookBorder = hook.getBoundingClientRect();
-  catcher.style.top = hookBorder.bottom-170 + "px";
+  catcher.style.top = hookBorder.bottom-hookBorder.top +60+ "px";
   if (hookBorder.right > 725) {
     catcher.style.left = hookBorder.right-228 + "px";
   } else {
@@ -448,10 +448,10 @@ function updateHook() {
 
   if (selectedTool === "item1") {
     hook.style.borderTopColor = "#306A23";
-    catcher.style.backgroundColor = "#306A23";
+    catcher.style.backgroundColor = "#51b83a";
   } else if (selectedTool === "item2") {
     hook.style.borderTopColor = "#3A6ED0";
-    catcher.style.backgroundColor = "#306ED0";
+    catcher.style.backgroundColor = "#3f84f3";
   } else if (selectedTool === "item3") {
     hook.style.borderTopColor = "#F40303";
     catcher.style.backgroundColor = "#F40303";
